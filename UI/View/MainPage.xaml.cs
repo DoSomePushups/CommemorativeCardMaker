@@ -2,9 +2,18 @@
 
 public partial class MainPage : ContentPage
 {
-    public MainPage()
+    private readonly DecksViewModel _viewModel;
+
+    public MainPage(DecksViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new DecksViewModel();
+        BindingContext = viewModel;
+        _viewModel = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.LoadAsync();
     }
 }
