@@ -14,11 +14,12 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
-
+        Task.Run(LibraryFile.EnsureCreatedAsync)
+            .GetAwaiter()
+            .GetResult();
 #if DEBUG
-		builder.Logging.AddDebug();
+        builder.Logging.AddDebug();
 #endif
-
         return builder.Build();
     }
 }
