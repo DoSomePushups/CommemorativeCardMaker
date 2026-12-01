@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Domain;
+using Infrastructure;
+using Microsoft.Extensions.Logging;
 
 namespace UI;
 
@@ -17,6 +19,12 @@ public static class MauiProgram
         Task.Run(LibraryFile.EnsureCreatedAsync)
             .GetAwaiter()
             .GetResult();
+        builder.Services.AddSingleton(_ => new JsonLibraryStorage(LibraryFile.GetPath()));
+        builder.Services.AddSingleton<IDeckRepository, JsonDeckRepository>();
+        builder.Services.AddTransient<DecksViewModel>();
+        builder.Services.AddTransient<DeckViewModel>();
+        builder.Services.AddTransient<MainPage>();
+        builder.Services.AddTransient<DeckPage>();
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
