@@ -1,12 +1,14 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Domain;
 using System.Collections.ObjectModel;
+using CardMaker.Application;
 
 namespace UI;
 
 public partial class DeckViewModel : ObservableObject, IQueryAttributable
 {
-    private readonly IDeckRepository _decks;
+    private readonly DeckService _decks;
+    private readonly CardService _cards;
     private DeckId? _deckId;
 
     [ObservableProperty]
@@ -17,9 +19,10 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
 
     public ObservableCollection<CardViewModel> Cards { get; } = [];
 
-    public DeckViewModel(IDeckRepository decks)
+    public DeckViewModel(DeckService decks, CardService cards)
     {
         _decks = decks;
+        _cards = cards;
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -34,13 +37,18 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
     public async Task LoadAsync()
     {
         var id = _deckId ?? throw new InvalidOperationException("deckId wasn't applied before loading");
-        var deck = await FindDeckAsync(id);
-        LoadCards(deck);
+        var deck = await _decks.GetAsync(id);
+        var cards = await _cards.GetByIdsAsync(deck.Cards);
+
+        Cards.Clear();
+        foreach (var card in cards)
+            Cards.Add(new CardViewModel(card.Id, card.Name));
+
         Name = deck.Name;
         Caption = DeckCaption.Build(deck.Count, deck.Style == DeckStyle.Main);
     }
 
-    private async Task<Deck> FindDeckAsync(DeckId id)
+    /*private async Task<Deck> FindDeckAsync(DeckId id)
     {
         var decks = await _decks.GetAllAsync();
         return decks.FirstOrDefault(deck => deck.Id == id)
@@ -55,5 +63,5 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
             if (card is not null)
                 Cards.Add(new CardViewModel(card.Id, card.Name));
         }
-    }
+    }*/
 }

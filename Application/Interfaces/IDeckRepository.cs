@@ -1,4 +1,6 @@
-﻿namespace Domain;
+﻿using Domain;
+
+namespace CardMaker.Application;
 
 public interface IDeckRepository
 {

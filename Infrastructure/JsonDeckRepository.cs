@@ -1,5 +1,8 @@
 ﻿namespace Infrastructure;
 
+using CardMaker.Application;
+using Domain;
+
 public sealed class JsonDeckRepository(JsonLibraryStorage storage) : IDeckRepository
 {
     public async Task<IReadOnlyList<Deck>> GetAllAsync(CancellationToken ct = default)

@@ -1,18 +1,19 @@
-﻿using System.Collections.ObjectModel;
+﻿using CardMaker.Application;
+using Domain;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows.Input;
-using Domain;
 
 namespace UI;
 
 public class DecksViewModel
 {
-    private readonly IDeckRepository _decks;
+    private readonly DeckService _decks;
 
     public ObservableCollection<DeckItemViewModel> Decks { get; } = [];
     public ICommand OpenDeckCommand { get; }
 
-    public DecksViewModel(IDeckRepository decks)
+    public DecksViewModel(DeckService decks)
     {
         _decks = decks;
         OpenDeckCommand = new Command<DeckId>(async id => await OpenDeckAsync(id));
