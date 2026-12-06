@@ -1,8 +1,6 @@
-﻿using Domain;
-using Infrastructure;
+﻿using Infrastructure;
 using Microsoft.Extensions.Logging;
 using CardMaker.Application;
-using Infrastructure;
 
 namespace UI;
 
@@ -28,6 +26,7 @@ public static class MauiProgram
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<DeckPage>();
         builder.Services.AddSingleton<DeckService>();
+        builder.Services.AddSingleton<CardService>();
         builder.Services.AddSingleton<ICardRepository, JsonCardRepository>();
 #if DEBUG
         builder.Logging.AddDebug();
