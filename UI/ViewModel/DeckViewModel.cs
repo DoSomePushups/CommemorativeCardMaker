@@ -47,21 +47,4 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
         Name = deck.Name;
         Caption = DeckCaption.Build(deck.Count, deck.Style == DeckStyle.Main);
     }
-
-    /*private async Task<Deck> FindDeckAsync(DeckId id)
-    {
-        var decks = await _decks.GetAllAsync();
-        return decks.FirstOrDefault(deck => deck.Id == id)
-            ?? throw new InvalidOperationException($"Deck with id {id} wasn't found");
-    }
-
-    private void LoadCards(Deck deck)
-    {
-        Cards.Clear();
-        foreach (var card in MockCardSource.FindByIds(deck.Cards))
-        {
-            if (card is not null)
-                Cards.Add(new CardViewModel(card.Id, card.Name));
-        }
-    }*/
 }
