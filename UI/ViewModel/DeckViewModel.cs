@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Domain;
 using System.Collections.ObjectModel;
-using CardMaker.Application;
+using ApplicationLayer;
 
 namespace UI;
 

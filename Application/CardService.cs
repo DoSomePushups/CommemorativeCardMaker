@@ -1,6 +1,6 @@
 ﻿using Domain;
 
-namespace CardMaker.Application;
+namespace ApplicationLayer;
 
 public sealed class CardService(ICardRepository cards, IDeckRepository decks)
 {

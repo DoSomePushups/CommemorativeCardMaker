@@ -1,6 +1,4 @@
-﻿using Domain;
-
-namespace CardMaker.Application;
+﻿namespace Domain;
 
 public interface ICardRepository
 {
