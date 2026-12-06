@@ -1,6 +1,5 @@
 ﻿namespace Infrastructure;
 
-using ApplicationLayer;
 using Domain;
 
 public sealed class JsonDeckRepository(JsonLibraryStorage storage) : IDeckRepository
