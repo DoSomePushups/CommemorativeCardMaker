@@ -1,21 +1,29 @@
-﻿using System.Collections.ObjectModel;
+﻿using ApplicationLayer;
+using Domain;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows.Input;
-using Domain;
 
 namespace UI;
 
 public class DecksViewModel
 {
-    public ICommand OpenDeckCommand { get; }
-    public ObservableCollection<DeckItemViewModel> Decks { get; }
+    private readonly DeckService _decks;
 
-    // Тест на моковых данных
-    public DecksViewModel()
+    public ObservableCollection<DeckItemViewModel> Decks { get; } = [];
+    public ICommand OpenDeckCommand { get; }
+
+    public DecksViewModel(DeckService decks)
     {
+        _decks = decks;
         OpenDeckCommand = new Command<DeckId>(async id => await OpenDeckAsync(id));
-        Decks = [];
-        foreach (var deck in MockDeckSource.Decks)
+    }
+
+    public async Task LoadAsync()
+    {
+        var decks = await _decks.GetAllAsync();
+        Decks.Clear();
+        foreach (var deck in decks)
             Decks.Add(new DeckItemViewModel(deck.Id, deck.Name, deck.Count, deck.Style, deck.Style == DeckStyle.Main));
     }
 

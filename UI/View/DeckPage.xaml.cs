@@ -2,10 +2,19 @@ namespace UI;
 
 public partial class DeckPage : ContentPage
 {
-    public DeckPage()
+    private readonly DeckViewModel _viewModel;
+
+    public DeckPage(DeckViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new DeckViewModel();
+        BindingContext = viewModel;
+        _viewModel = viewModel;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.LoadAsync();
     }
 
     private async void OnBackToDecksTapped(object sender, TappedEventArgs e)
