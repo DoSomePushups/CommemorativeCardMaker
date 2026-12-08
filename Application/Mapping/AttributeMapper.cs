@@ -28,10 +28,7 @@ internal static class AttributeMapper
     };
 
     public static CardAttribute ToDomain(AttributeDto dto) =>
-        Mappings.TryGetValue(
-            Enum.TryParse(dto.Kind, ignoreCase: true, out AttributeKind kind)
-            ? kind
-            : throw new ArgumentException($"Unknown kind {dto.Kind}"), out var mapping)
+        Mappings.TryGetValue(GetEnumKind(dto.Kind), out var mapping)
             ? mapping.Read(dto)
             : throw new NotSupportedException($"Unknown attribute kind: {dto.Kind}");
 
@@ -39,6 +36,12 @@ internal static class AttributeMapper
         Mappings.TryGetValue(attribute.Kind, out var mapping)
             ? new AttributeDto(attribute.Kind.ToString(), mapping.Write(attribute))
             : throw new NotSupportedException($"Unknown attribute kind: {attribute.Kind}");
+
+    private static AttributeKind GetEnumKind(string stringKind)
+       => Enum.TryParse(stringKind, ignoreCase: true, out AttributeKind kind)
+        && Enum.IsDefined(kind)
+        ? kind
+        : throw new NotSupportedException($"Unknown attribute kind: {stringKind}");
 
     private static T ReadValue<T>(AttributeDto dto) =>
         dto.Value is { } value
