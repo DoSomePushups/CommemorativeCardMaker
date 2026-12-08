@@ -13,14 +13,14 @@ public sealed class CardRepository(JsonLibraryStorage storage) : ICardRepository
 
         return [.. ids
             .Where(id => byId.ContainsKey(id.Value))
-            .Select(id => CardMapper.ToDomain(byId[id.Value]))];
+            .Select(id => CardMapper.ConvertToDomain(byId[id.Value]))];
     }
 
     public async Task SaveAsync(CompletionCard card, CancellationToken ct = default)
     {
         var library = await storage.LoadAsync(ct);
         library.Cards.RemoveAll(c => c.Id == card.Id.Value);
-        library.Cards.Add(CardMapper.ToDto(card));
+        library.Cards.Add(CardMapper.ConvertToDto(card));
         await storage.SaveAsync(library, ct);
     }
 

@@ -12,30 +12,30 @@ internal static class AttributeMapper
         Converters = { new JsonStringEnumConverter() }
     };
 
-    private static readonly Dictionary<AttributeKind, AttributeMapping> Mappings = new()
+    private static readonly Dictionary<AttributeKind, AttributeMapping> Mappings
+        = Enum.GetValues<AttributeKind>()
+        .ToDictionary(kind => kind, CreateMapping);
+
+    public static CardAttribute ConvertToDomain(AttributeDto dto)
+        => Mappings[GetEnumKind(dto.Kind)].Read(dto);
+
+    public static AttributeDto ConvertToDto(CardAttribute attribute)
+        => new(attribute.Kind.ToString(), Mappings[attribute.Kind].Write(attribute));
+
+#pragma warning disable CS8524
+    private static AttributeMapping CreateMapping(AttributeKind kind) => kind switch
     {
-        [AttributeKind.Author] = new(
-            dto => new AuthorAttribute(ReadValue<string>(dto)),
-            attribute => WriteValue(((AuthorAttribute)attribute).Value)),
-
-        [AttributeKind.Rating] = new(
-            dto => new RatingAttribute(ReadValue<int>(dto)),
-            attribute => WriteValue(((RatingAttribute)attribute).Value)),
-
-        [AttributeKind.Category] = new(
-            dto => new CategoryAttribute(ReadValue<WorkCategory>(dto)),
-            attribute => WriteValue(((CategoryAttribute)attribute).Value))
+        AttributeKind.Author => GetDefaultMapping<AuthorAttribute, string>(value => new AuthorAttribute(value)),
+        AttributeKind.Rating => GetDefaultMapping<RatingAttribute, int>(value => new RatingAttribute(value)),
+        AttributeKind.Category => GetDefaultMapping<CategoryAttribute, WorkCategory>(value => new CategoryAttribute(value))
     };
+#pragma warning restore CS8524
 
-    public static CardAttribute ToDomain(AttributeDto dto) =>
-        Mappings.TryGetValue(GetEnumKind(dto.Kind), out var mapping)
-            ? mapping.Read(dto)
-            : throw new NotSupportedException($"Unknown attribute kind: {dto.Kind}");
-
-    public static AttributeDto ToDto(CardAttribute attribute) =>
-        Mappings.TryGetValue(attribute.Kind, out var mapping)
-            ? new AttributeDto(attribute.Kind.ToString(), mapping.Write(attribute))
-            : throw new NotSupportedException($"Unknown attribute kind: {attribute.Kind}");
+    private static AttributeMapping GetDefaultMapping<TAttribute, TValue>(Func<TValue, TAttribute> createAttribute)
+        where TAttribute : CardAttribute<TValue>
+        => new(
+            dto => createAttribute(ReadValue<TValue>(dto)),
+            attribute => WriteValue(((TAttribute)attribute).Value));
 
     private static AttributeKind GetEnumKind(string stringKind)
        => Enum.TryParse(stringKind, ignoreCase: true, out AttributeKind kind)
