@@ -12,32 +12,33 @@ internal static class AttributeMapper
         Converters = { new JsonStringEnumConverter() }
     };
 
-    private static readonly Dictionary<string, AttributeMapping> Mappings = new()
+    private static readonly Dictionary<AttributeKind, AttributeMapping> Mappings = new()
     {
-        [AttributeKinds.Author] = new(
-            dto => new AuthorAttribute(ReadValue<string>(dto), ReadId(dto)),
+        [AttributeKind.Author] = new(
+            dto => new AuthorAttribute(ReadValue<string>(dto)),
             attribute => WriteValue(((AuthorAttribute)attribute).Value)),
 
-        [AttributeKinds.Rating] = new(
-            dto => new RatingAttribute(ReadValue<int>(dto), ReadId(dto)),
+        [AttributeKind.Rating] = new(
+            dto => new RatingAttribute(ReadValue<int>(dto)),
             attribute => WriteValue(((RatingAttribute)attribute).Value)),
 
-        [AttributeKinds.Category] = new(
-            dto => new CategoryAttribute(ReadValue<WorkCategory>(dto), ReadId(dto)),
+        [AttributeKind.Category] = new(
+            dto => new CategoryAttribute(ReadValue<WorkCategory>(dto)),
             attribute => WriteValue(((CategoryAttribute)attribute).Value))
     };
 
     public static CardAttribute ToDomain(AttributeDto dto) =>
-        Mappings.TryGetValue(dto.Kind, out var mapping)
+        Mappings.TryGetValue(
+            Enum.TryParse(dto.Kind, ignoreCase: true, out AttributeKind kind)
+            ? kind
+            : throw new ArgumentException($"Unknown kind {dto.Kind}"), out var mapping)
             ? mapping.Read(dto)
             : throw new NotSupportedException($"Unknown attribute kind: {dto.Kind}");
 
     public static AttributeDto ToDto(CardAttribute attribute) =>
         Mappings.TryGetValue(attribute.Kind, out var mapping)
-            ? new AttributeDto(attribute.Id.Value, attribute.Kind, mapping.Write(attribute))
+            ? new AttributeDto(attribute.Kind.ToString(), mapping.Write(attribute))
             : throw new NotSupportedException($"Unknown attribute kind: {attribute.Kind}");
-
-    private static AttributeId ReadId(AttributeDto dto) => new(dto.Id);
 
     private static T ReadValue<T>(AttributeDto dto) =>
         dto.Value is { } value

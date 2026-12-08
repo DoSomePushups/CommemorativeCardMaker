@@ -1,11 +1,10 @@
 ﻿namespace Domain;
 
-public sealed class RatingAttribute : CardAttribute<int>
+public sealed record RatingAttribute : CardAttribute<int>
 {
-    public override string Kind => AttributeKinds.Rating;
+    public override AttributeKind Kind => AttributeKind.Rating;
 
-    public RatingAttribute(int value, AttributeId? id = null)
-        : base(Validate(value), id) { }
+    public RatingAttribute(int value) : base(Validate(value)) { }
 
     private static int Validate(int value) =>
         value is >= 0 and <= 10

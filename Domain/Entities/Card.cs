@@ -7,10 +7,10 @@ public abstract class Card<TCard>(
     : Entity<CardId>(id ?? new(Guid.NewGuid()))
     where TCard : Card<TCard>
 {
-    private readonly Dictionary<string, CardAttribute> _attributes =
+    private readonly Dictionary<AttributeKind, CardAttribute> _attributes =
         attributes?.ToDictionary(attribute => attribute.Kind) ?? [];
 
-    public IReadOnlyDictionary<string, CardAttribute> Attributes => _attributes;
+    public IReadOnlyDictionary<AttributeKind, CardAttribute> Attributes => _attributes;
     public string Name { get; private set; } = name;
 
     protected abstract TCard Self { get; }
@@ -35,13 +35,13 @@ public abstract class Card<TCard>(
         return Self;
     }
 
-    public TCard RemoveAttribute(string kind)
+    public TCard RemoveAttribute(AttributeKind kind)
     {
         _attributes.Remove(kind);
         return Self;
     }
 
-    protected TAttribute? FindAttribute<TAttribute>(string kind)
+    protected TAttribute? FindAttribute<TAttribute>(AttributeKind kind)
         where TAttribute : CardAttribute
         => _attributes.TryGetValue(kind, out var attribute) ? attribute as TAttribute : null;
 }
