@@ -1,13 +1,14 @@
-﻿namespace Infrastructure;
+﻿using Domain;
+using Infrastructure;
 
-using Domain;
+namespace ApplicationLayer;
 
-public sealed class JsonDeckRepository(JsonLibraryStorage storage) : IDeckRepository
+public sealed class DeckRepository(JsonLibraryStorage storage) : IDeckRepository
 {
     public async Task<IReadOnlyList<Deck>> GetAllAsync(CancellationToken ct = default)
     {
         var library = await storage.LoadAsync(ct);
-        return library.Decks.Select(d => d.ToDomain()).ToList();
+        return [.. library.Decks.Select(d => d.ToDomain())];
     }
 
     public async Task SaveAsync(Deck deck, CancellationToken ct = default)

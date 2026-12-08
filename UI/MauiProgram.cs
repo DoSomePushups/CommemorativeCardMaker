@@ -21,14 +21,14 @@ public static class MauiProgram
             .GetAwaiter()
             .GetResult();
         builder.Services.AddSingleton(_ => new JsonLibraryStorage(LibraryFile.GetPath()));
-        builder.Services.AddSingleton<IDeckRepository, JsonDeckRepository>();
+        builder.Services.AddSingleton<IDeckRepository, DeckRepository>();
         builder.Services.AddTransient<DecksViewModel>();
         builder.Services.AddTransient<DeckViewModel>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<DeckPage>();
         builder.Services.AddSingleton<DeckService>();
         builder.Services.AddSingleton<CardService>();
-        builder.Services.AddSingleton<ICardRepository, JsonCardRepository>();
+        builder.Services.AddSingleton<ICardRepository, CardRepository>();
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
