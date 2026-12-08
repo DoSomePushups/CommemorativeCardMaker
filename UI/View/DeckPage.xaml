@@ -135,14 +135,15 @@
 
                                 <Label
                                     FontSize="9"
+                                    IsVisible="{Binding HasAuthor}"
                                     LineBreakMode="TailTruncation"
                                     MaxLines="1"
-                                    Text="Автор"
+                                    Text="{Binding Author}"
                                     TextColor="#8B8698" />
-
                                 <Label
                                     FontSize="10"
-                                    Text="★ 4,8"
+                                    IsVisible="{Binding HasRating}"
+                                    Text="{Binding Rating}"
                                     TextColor="#9674C9" />
 
                                 <Label
