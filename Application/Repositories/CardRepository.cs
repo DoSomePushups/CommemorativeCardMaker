@@ -5,7 +5,7 @@ namespace ApplicationLayer;
 
 public sealed class CardRepository(JsonLibraryStorage storage) : ICardRepository
 {
-    public async Task<IReadOnlyList<BasicCard>> GetByIdsAsync(
+    public async Task<IReadOnlyList<CompletionCard>> GetByIdsAsync(
         IEnumerable<CardId> ids, CancellationToken ct = default)
     {
         var library = await storage.LoadAsync(ct);
@@ -16,7 +16,7 @@ public sealed class CardRepository(JsonLibraryStorage storage) : ICardRepository
             .Select(id => CardMapper.ToDomain(byId[id.Value]))];
     }
 
-    public async Task SaveAsync(BasicCard card, CancellationToken ct = default)
+    public async Task SaveAsync(CompletionCard card, CancellationToken ct = default)
     {
         var library = await storage.LoadAsync(ct);
         library.Cards.RemoveAll(c => c.Id == card.Id.Value);
