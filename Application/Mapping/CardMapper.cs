@@ -5,16 +5,16 @@ namespace ApplicationLayer;
 
 internal static class CardMapper
 {
-    private const string BasicKind = "basic";
+    private const string CompletionKind = "completion";
 
-    public static CardDto ToDto(BasicCard card) => new(
+    public static CardDto ToDto(CompletionCard card) => new(
         card.Id.Value,
-        BasicKind,
+        CompletionKind,
         card.Name,
-        []);
+        [.. card.Attributes.Values.Select(AttributeMapper.ToDto)]);
 
-    public static BasicCard ToDomain(CardDto dto) =>
-        dto.Kind == BasicKind
-            ? new BasicCard(dto.Name, new CardId(dto.Id))
+    public static CompletionCard ToDomain(CardDto dto) =>
+        dto.Kind == CompletionKind
+            ? new CompletionCard(dto.Name, new CardId(dto.Id), [.. dto.Attributes.Select(AttributeMapper.ToDomain)])
             : throw new NotSupportedException($"Unknown card kind: {dto.Kind}");
 }
