@@ -8,14 +8,14 @@ public sealed class DeckRepository(JsonLibraryStorage storage) : IDeckRepository
     public async Task<IReadOnlyList<Deck>> GetAllAsync(CancellationToken ct = default)
     {
         var library = await storage.LoadAsync(ct);
-        return [.. library.Decks.Select(d => d.ToDomain())];
+        return [.. library.Decks.Select(DeckMapper.ToDomain)];
     }
 
     public async Task SaveAsync(Deck deck, CancellationToken ct = default)
     {
         var library = await storage.LoadAsync(ct);
         library.Decks.RemoveAll(d => d.Id == deck.Id.Value);
-        library.Decks.Add(DeckDto.From(deck));
+        library.Decks.Add(DeckMapper.ToDto(deck));
         await storage.SaveAsync(library, ct);
     }
 
