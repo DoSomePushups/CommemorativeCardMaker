@@ -42,7 +42,7 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
 
         Cards.Clear();
         foreach (var card in cards)
-            Cards.Add(new CardViewModel(card.Id, card.Name));
+            Cards.Add(new CardViewModel(card.Id, card.Name, card.Author, card.Rating));
 
         Name = deck.Name;
         Caption = DeckCaption.Build(deck.Count, deck.Style == DeckStyle.Main);

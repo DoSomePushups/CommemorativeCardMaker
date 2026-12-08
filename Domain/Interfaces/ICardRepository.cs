@@ -2,7 +2,7 @@
 
 public interface ICardRepository
 {
-    Task<IReadOnlyList<BasicCard>> GetByIdsAsync(IEnumerable<CardId> ids, CancellationToken ct = default);
-    Task SaveAsync(BasicCard card, CancellationToken ct = default);
+    Task<IReadOnlyList<CompletionCard>> GetByIdsAsync(IEnumerable<CardId> ids, CancellationToken ct = default);
+    Task SaveAsync(CompletionCard card, CancellationToken ct = default);
     Task DeleteAsync(CardId id, CancellationToken ct = default);
 }

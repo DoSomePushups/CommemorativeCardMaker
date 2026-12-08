@@ -10,6 +10,6 @@ public sealed record LibraryDto(int Version, List<CardDto> Cards, List<DeckDto> 
 
 public sealed record CardDto(Guid Id, string Kind, string Name, List<AttributeDto> Attributes);
 
-public sealed record AttributeDto(Guid Id, string Kind, JsonElement? Value);
+public sealed record AttributeDto(string Kind, JsonElement? Value);
 
 public sealed record DeckDto(Guid Id, string Name, string Style, List<Guid> Cards);

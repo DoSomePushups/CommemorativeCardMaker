@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Application/Application.csproj" />
+  <Project Path="Application/ApplicationLayer.csproj" />
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj">
     <BuildDependency Project="Domain/Domain.csproj" />

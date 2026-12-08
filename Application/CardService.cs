@@ -4,13 +4,13 @@ namespace ApplicationLayer;
 
 public sealed class CardService(ICardRepository cards, IDeckRepository decks)
 {
-    public Task<IReadOnlyList<BasicCard>> GetByIdsAsync(
+    public Task<IReadOnlyList<CompletionCard>> GetByIdsAsync(
         IEnumerable<CardId> ids, CancellationToken ct = default)
         => cards.GetByIdsAsync(ids, ct);
 
-    public async Task<BasicCard> CreateAsync(string name, CancellationToken ct = default)
+    public async Task<CompletionCard> CreateAsync(string name, CancellationToken ct = default)
     {
-        var card = new BasicCard(name);
+        var card = new CompletionCard(name);
         await cards.SaveAsync(card, ct);
 
         var all = await decks.GetAllAsync(ct);
@@ -23,7 +23,7 @@ public sealed class CardService(ICardRepository cards, IDeckRepository decks)
         return card;
     }
 
-    public async Task SaveAsync(BasicCard card, CancellationToken ct = default)
+    public async Task SaveAsync(CompletionCard card, CancellationToken ct = default)
         => await cards.SaveAsync(card, ct);
 
     public async Task DeleteAsync(CardId id, CancellationToken ct = default)

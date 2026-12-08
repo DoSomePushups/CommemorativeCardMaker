@@ -3,25 +3,38 @@
   "Cards": [
     {
       "Id": "00000000-0000-0000-0000-0000000000C1",
-      "Kind": "basic",
+      "Kind": "completion",
       "Name": "Маленький принц",
-      "Attributes": []
+      "Attributes": [
+        {
+          "Kind": "author",
+          "Value": "А. де Сент-Экзюпери"
+        },
+        {
+          "Kind": "rating",
+          "Value": 9
+        },
+        {
+          "Kind": "category",
+          "Value": "Book"
+        }
+      ]
     },
     {
       "Id": "00000000-0000-0000-0000-0000000000C2",
-      "Kind": "basic",
+      "Kind": "completion",
       "Name": "Кровавый меридиан",
       "Attributes": []
     },
     {
       "Id": "00000000-0000-0000-0000-0000000000C3",
-      "Kind": "basic",
+      "Kind": "completion",
       "Name": "Последний из могикан",
       "Attributes": []
     },
     {
       "Id": "00000000-0000-0000-0000-0000000000C4",
-      "Kind": "basic",
+      "Kind": "completion",
       "Name": "Диско элизиум",
       "Attributes": []
     }
