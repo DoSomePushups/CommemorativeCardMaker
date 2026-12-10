@@ -2,5 +2,5 @@
 
 public interface IDialogService
 {
-    Task<string?> PromptNameAsync(string title, string message);
+    public Task<string?> PromptNameAsync(string title, string message);
 }
