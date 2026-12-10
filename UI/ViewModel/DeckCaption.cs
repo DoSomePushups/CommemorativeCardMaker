@@ -13,7 +13,7 @@ public static class DeckCaption
         var lastTwoDigits = count % 100;
         if (lastDigit == 1 && lastTwoDigits != 11)
             return "карточка";
-        else if (2 <= lastDigit && lastDigit <= 4 && !(12 <= lastDigit && lastDigit <= 14))
+        else if (2 <= lastDigit && lastDigit <= 4 && !(12 <= lastTwoDigits && lastTwoDigits <= 14))
             return "карточки";
         else
             return "карточек";
