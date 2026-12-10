@@ -25,7 +25,9 @@ public class DeckItemViewModel
         Caption = DeckCaption.Build(cardCount, isMain);
         IsEmpty = cardCount == 0;
 
-        var colorIcon = GetMatchingColorIcon(style);
+        var colorIcon = IsEmpty
+            ? (Color: Color.FromArgb("#000000"), Icon: "plus.png")
+            : GetMatchingColorIcon(style);
 
         Color = colorIcon.Color;
         IconSource = colorIcon.Icon;
@@ -34,7 +36,7 @@ public class DeckItemViewModel
         HasMultipleCards = cardCount > 2;
     }
 
-    private (Color Color, string Icon) GetMatchingColorIcon(
+    private static (Color Color, string Icon) GetMatchingColorIcon(
         DeckStyle style) => style switch
         {
             DeckStyle.Main =>
@@ -42,9 +44,6 @@ public class DeckItemViewModel
 
             DeckStyle.Game =>
             (Color.FromArgb("#0F45A8"), "gamepad.png"),
-
-            DeckStyle.Empty =>
-            (Color.FromArgb("#000000"), "plus.png"),
 
             _ =>
             (Color.FromArgb("#8D8D8D"), "question.png")
