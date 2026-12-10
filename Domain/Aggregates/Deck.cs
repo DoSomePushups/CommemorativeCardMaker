@@ -11,7 +11,7 @@ public class Deck(
     private readonly HashSet<CardId> _cards = [.. cards ?? []];
     public IReadOnlySet<CardId> Cards => _cards;
 
-    public string Name { get; private set; } = name ?? throw new ArgumentNullException(nameof(name));
+    public string Name { get; private set; } = ValidationService.ValidateName(name);
 
     public DeckStyle Style { get; } = style;
 

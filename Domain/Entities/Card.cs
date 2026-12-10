@@ -9,9 +9,9 @@ public abstract class Card<TCard>(
 {
     private readonly Dictionary<AttributeKind, CardAttribute> _attributes =
         attributes?.ToDictionary(attribute => attribute.Kind) ?? [];
-
     public IReadOnlyDictionary<AttributeKind, CardAttribute> Attributes => _attributes;
-    public string Name { get; private set; } = name;
+
+    public string Name { get; private set; } = ValidationService.ValidateName(name);
 
     protected abstract TCard Self { get; }
 
