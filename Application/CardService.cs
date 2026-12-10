@@ -26,8 +26,14 @@ public sealed class CardService(ICardRepository cards, IDeckRepository decks)
 
     public async Task DeleteAsync(CardId id, CancellationToken ct = default)
     {
-        // Deck не умеет убирать карточки, поэтому пока только удаляем саму карточку.
-        // Висячие Id в колодах репозиторий пропускает при чтении.
+        var allDecks = await decks.GetAllAsync(ct);
+
+        foreach (var deck in allDecks.Where(deck => deck.Cards.Contains(id)))
+        {
+            deck.RemoveCard(id);
+            await decks.SaveAsync(deck, ct);
+        }
+
         await cards.DeleteAsync(id, ct);
     }
 }
