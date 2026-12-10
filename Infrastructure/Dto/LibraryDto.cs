@@ -12,4 +12,4 @@ public sealed record CardDto(Guid Id, string Kind, string Name, List<AttributeDt
 
 public sealed record AttributeDto(string Kind, JsonElement? Value);
 
-public sealed record DeckDto(Guid Id, string Name, string Style, List<Guid> Cards);
+public sealed record DeckDto(Guid Id, string Name, string Style, bool IsMain, List<Guid> Cards);

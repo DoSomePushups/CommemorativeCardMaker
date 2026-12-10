@@ -4,14 +4,14 @@ namespace UI;
 
 public class DeckItemViewModel
 {
-    public DeckId Id { get; set; }
-    public string Name { get; set; }
-    public string Caption { get; set; }
-    public Color Color { get; set; }
-    public string IconSource { get; set; }
-    public bool IsEmpty { get; set; }
-    public bool HasTwoCards { get; set; }
-    public bool HasMultipleCards { get; set; }
+    public DeckId Id { get; }
+    public string Name { get; }
+    public string Caption { get; }
+    public Color Color { get; }
+    public string IconSource { get; }
+    public bool IsEmpty { get; }
+    public bool HasTwoCards { get; }
+    public bool HasMultipleCards { get; }
 
     public DeckItemViewModel(
         DeckId id,
@@ -25,7 +25,9 @@ public class DeckItemViewModel
         Caption = DeckCaption.Build(cardCount, isMain);
         IsEmpty = cardCount == 0;
 
-        var colorIcon = GetMatchingColorIcon(style);
+        var colorIcon = IsEmpty
+            ? (Color: Color.FromArgb("#000000"), Icon: "plus.png")
+            : GetMatchingColorIcon(style);
 
         Color = colorIcon.Color;
         IconSource = colorIcon.Icon;
@@ -34,7 +36,7 @@ public class DeckItemViewModel
         HasMultipleCards = cardCount > 2;
     }
 
-    private (Color Color, string Icon) GetMatchingColorIcon(
+    private static (Color Color, string Icon) GetMatchingColorIcon(
         DeckStyle style) => style switch
         {
             DeckStyle.Main =>
@@ -42,9 +44,6 @@ public class DeckItemViewModel
 
             DeckStyle.Game =>
             (Color.FromArgb("#0F45A8"), "gamepad.png"),
-
-            DeckStyle.Empty =>
-            (Color.FromArgb("#000000"), "plus.png"),
 
             _ =>
             (Color.FromArgb("#8D8D8D"), "question.png")

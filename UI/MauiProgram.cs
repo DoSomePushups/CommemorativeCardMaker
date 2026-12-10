@@ -29,6 +29,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<DeckService>();
         builder.Services.AddSingleton<CardService>();
         builder.Services.AddSingleton<ICardRepository, CardRepository>();
+        builder.Services.AddSingleton<IDialogService, DialogService>();
 #if DEBUG
         builder.Logging.AddDebug();
 #endif

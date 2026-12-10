@@ -32,7 +32,7 @@ public sealed class DeckService(IDeckRepository decks)
     public async Task DeleteAsync(DeckId id, CancellationToken ct = default)
     {
         var deck = await GetAsync(id, ct);
-        if (deck.Style == DeckStyle.Main)
+        if (deck.IsMain)
             throw new InvalidOperationException("The main deck can't be deleted");
         await decks.DeleteAsync(id, ct);
     }

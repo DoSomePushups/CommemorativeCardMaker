@@ -1,15 +1,16 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using ApplicationLayer;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Domain;
 using System.Collections.ObjectModel;
-using ApplicationLayer;
+using System.Windows.Input;
 
 namespace UI;
 
 public partial class DeckViewModel : ObservableObject, IQueryAttributable
 {
-    private readonly DeckService _decks;
-    private readonly CardService _cards;
-    private DeckId? _deckId;
+    public ObservableCollection<CardViewModel> Cards { get; } = [];
+
+    public ICommand CreateCardCommand { get; }
 
     [ObservableProperty]
     private string _name = string.Empty;
@@ -17,12 +18,17 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     private string _caption = string.Empty;
 
-    public ObservableCollection<CardViewModel> Cards { get; } = [];
+    private readonly DeckService _decks;
+    private readonly CardService _cards;
+    private readonly IDialogService _dialogs;
+    private DeckId? _deckId;
 
-    public DeckViewModel(DeckService decks, CardService cards)
+    public DeckViewModel(DeckService decks, CardService cards, IDialogService dialogs)
     {
         _decks = decks;
         _cards = cards;
+        _dialogs = dialogs;
+        CreateCardCommand = new Command(async () => await CreateCardAsync());
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -45,6 +51,20 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
             Cards.Add(new CardViewModel(card.Id, card.Name, card.Author, card.Rating));
 
         Name = deck.Name;
-        Caption = DeckCaption.Build(deck.Count, deck.Style == DeckStyle.Main);
+        Caption = DeckCaption.Build(deck.Count, deck.IsMain);
+    }
+
+    private async Task CreateCardAsync()
+    {
+        var id = _deckId ?? throw new InvalidOperationException("deckId wasn't applied before creating a card");
+        var name = await _dialogs.PromptNameAsync("Новая карта", "Название карты");
+
+        if (name is null)
+            return;
+
+        var card = await _cards.CreateAsync(name);
+
+        await _decks.AddCardAsync(id, card.Id);
+        await LoadAsync();
     }
 }

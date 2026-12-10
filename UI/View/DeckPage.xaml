@@ -52,6 +52,7 @@
                     Grid.Column="1"
                     Padding="18,0"
                     BackgroundColor="#8D65CB"
+                    Command="{Binding CreateCardCommand}"
                     CornerRadius="10"
                     FontAttributes="Bold"
                     FontSize="12"
