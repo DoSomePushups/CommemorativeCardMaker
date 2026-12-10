@@ -14,12 +14,10 @@ public sealed class CardService(ICardRepository cards, IDeckRepository decks)
         await cards.SaveAsync(card, ct);
 
         var all = await decks.GetAllAsync(ct);
-        var main = all.FirstOrDefault(d => d.Style == DeckStyle.Main);
-        if (main is not null)
-        {
-            main.AddCard(card.Id);
-            await decks.SaveAsync(main, ct);
-        }
+        var main = all.FirstOrDefault(deck => deck.IsMain)
+            ?? throw new InvalidOperationException("Main deck wasn't found");
+        main.AddCard(card.Id);
+        await decks.SaveAsync(main, ct);
         return card;
     }
 
