@@ -1,9 +1,7 @@
 <Solution>
   <Project Path="Application/ApplicationLayer.csproj" />
   <Project Path="Domain/Domain.csproj" />
-  <Project Path="Infrastructure/Infrastructure.csproj">
-    <BuildDependency Project="Domain/Domain.csproj" />
-  </Project>
+  <Project Path="Infrastructure/Infrastructure.csproj" />
   <Project Path="UI/UI.csproj">
     <Deploy Solution="Debug|*" />
   </Project>

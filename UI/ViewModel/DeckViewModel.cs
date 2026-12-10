@@ -51,7 +51,7 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
             Cards.Add(new CardViewModel(card.Id, card.Name, card.Author, card.Rating));
 
         Name = deck.Name;
-        Caption = DeckCaption.Build(deck.Count, deck.Style == DeckStyle.Main);
+        Caption = DeckCaption.Build(deck.Count, deck.IsMain);
     }
 
     private async Task CreateCardAsync()

@@ -32,7 +32,7 @@ public class DecksViewModel
         var decks = await _decks.GetAllAsync();
         Decks.Clear();
         foreach (var deck in decks)
-            Decks.Add(new DeckItemViewModel(deck.Id, deck.Name, deck.Count, deck.Style, deck.Style == DeckStyle.Main));
+            Decks.Add(new DeckItemViewModel(deck.Id, deck.Name, deck.Count, deck.Style, deck.IsMain));
     }
 
     private async Task OpenDeckAsync(DeckId deckId)
