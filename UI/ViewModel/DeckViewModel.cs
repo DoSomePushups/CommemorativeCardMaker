@@ -10,7 +10,7 @@ public partial class DeckViewModel : ObservableObject, IQueryAttributable
 {
     public ObservableCollection<CardViewModel> Cards { get; } = [];
 
-    public ICommand CreateCardCommand;
+    public ICommand CreateCardCommand { get; }
 
     [ObservableProperty]
     private string _name = string.Empty;
