@@ -4,7 +4,7 @@ public abstract class Card<TCard>(
     string name,
     IEnumerable<CardAttribute>? attributes = null,
     CardId? id = null)
-    : Entity<CardId>(id ?? new(Guid.NewGuid()))
+    : Entity<CardId>(id ?? new(Guid.NewGuid())), ICard
     where TCard : Card<TCard>
 {
     private readonly Dictionary<AttributeKind, CardAttribute> _attributes =
@@ -12,6 +12,9 @@ public abstract class Card<TCard>(
     public IReadOnlyDictionary<AttributeKind, CardAttribute> Attributes => _attributes;
 
     public string Name { get; private set; } = ValidationService.ValidateName(name);
+
+    public abstract CardKind Kind { get; }
+    public abstract CardFormat Format { get; }
 
     protected abstract TCard Self { get; }
 
