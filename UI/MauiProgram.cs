@@ -1,7 +1,7 @@
-﻿using Infrastructure;
-using Microsoft.Extensions.Logging;
-using ApplicationLayer;
+﻿using ApplicationLayer;
 using Domain;
+using Infrastructure;
+using Microsoft.Extensions.Logging;
 
 namespace UI;
 
@@ -17,22 +17,45 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
-        Task.Run(LibraryFile.EnsureCreatedAsync)
-            .GetAwaiter()
-            .GetResult();
-        builder.Services.AddSingleton(_ => new JsonLibraryStorage(LibraryFile.GetPath()));
-        builder.Services.AddSingleton<IDeckRepository, DeckRepository>();
-        builder.Services.AddTransient<DecksViewModel>();
-        builder.Services.AddTransient<DeckViewModel>();
-        builder.Services.AddTransient<MainPage>();
-        builder.Services.AddTransient<DeckPage>();
-        builder.Services.AddSingleton<DeckService>();
-        builder.Services.AddSingleton<CardService>();
-        builder.Services.AddSingleton<ICardRepository, CardRepository>();
-        builder.Services.AddSingleton<IDialogService, DialogService>();
+        AddServicesInfrastructure(builder);
+        AddServicesDomain(builder);
+        AddServicesApplication(builder);
+        AddServicesUI(builder);
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
-        return builder.Build();
+        var app = builder.Build();
+        var initializer = app.Services.GetRequiredService<LibraryInitializer>();
+        Task.Run(() => initializer.EnsureInitializedAsync())
+            .GetAwaiter()
+            .GetResult();
+        return app;
     }
+
+    private static void AddServicesInfrastructure(MauiAppBuilder builder)
+        => builder.Services.AddSingleton(_ => new JsonLibraryStorage(LibraryFile.GetPath()));
+
+    private static void AddServicesDomain(MauiAppBuilder builder)
+    {
+        var libraryStoreGetter = (IServiceProvider sp) => sp.GetRequiredService<LibraryStore>();
+        builder.Services
+            .AddSingleton<IDeckRepository>(libraryStoreGetter)
+            .AddSingleton<ICardRepository>(libraryStoreGetter)
+            .AddSingleton<ILibrarySaver>(libraryStoreGetter);
+    }
+
+    private static void AddServicesApplication(MauiAppBuilder builder)
+        => builder.Services
+        .AddSingleton<LibraryStore>()
+        .AddSingleton<DeckService>()
+        .AddSingleton<CardService>()
+        .AddSingleton<LibraryInitializer>();
+
+    private static void AddServicesUI(MauiAppBuilder builder)
+        => builder.Services
+        .AddSingleton<IDialogService, DialogService>()
+        .AddTransient<DecksViewModel>()
+        .AddTransient<DeckViewModel>()
+        .AddTransient<MainPage>()
+        .AddTransient<DeckPage>();
 }

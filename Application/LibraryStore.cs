@@ -4,7 +4,7 @@ using Infrastructure;
 namespace ApplicationLayer;
 
 public sealed class LibraryStore(JsonLibraryStorage storage)
-    : IDeckRepository, ICardRepository, ILibraryUnitOfWork
+    : IDeckRepository, ICardRepository, ILibrarySaver
 {
     private readonly SemaphoreSlim _lock = new(1, 1);
     private Model? _model;
@@ -44,12 +44,15 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
     {
         var model = await GetModelAsync(ct);
 
-        if (model.Decks.Remove(id) && model.Main?.Id == id)
-            model.Main = null;
+        if (model.Decks.GetValueOrDefault(id) is { IsMain: true })
+            throw new InvalidOperationException("The main deck can't be deleted");
+
+        model.Decks.Remove(id);
     }
 
     public async Task<IReadOnlyList<CompletionCard>> GetByIdsAsync(
-        IEnumerable<CardId> ids, CancellationToken ct = default)
+        IEnumerable<CardId> ids,
+        CancellationToken ct = default)
     {
         var model = await GetModelAsync(ct);
         return [.. ids.Select(id => model.Cards.GetValueOrDefault(id)).OfType<CompletionCard>()];
@@ -67,7 +70,7 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
         model.Cards.Remove(id);
     }
 
-    public async Task CommitAsync(CancellationToken ct = default)
+    public async Task SaveAsync(CancellationToken ct = default)
     {
         var model = await GetModelAsync(ct);
 
