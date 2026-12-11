@@ -79,7 +79,7 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
         {
             var library = new LibraryDto(
                 LibraryDto.CurrentVersion,
-                [.. model.Cards.Values.Select(CardMapper.ConvertToDto)],
+                [.. model.Cards.Values.Select(CompletionCardMapper.ConvertToDto)],
                 [.. model.Decks.Values.Select(DeckMapper.ConvertToDto)]);
 
             await storage.SaveAsync(library, ct);
@@ -110,7 +110,7 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
 
         foreach (var dto in library.Cards)
         {
-            var card = CardMapper.ConvertToDomain(dto);
+            var card = CompletionCardMapper.ConvertToDomain(dto);
             model.Cards.Add(card.Id, card);
         }
 
