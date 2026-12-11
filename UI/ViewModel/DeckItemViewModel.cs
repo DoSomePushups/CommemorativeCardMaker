@@ -2,7 +2,7 @@
 
 namespace UI;
 
-public class DeckItemViewModel
+public sealed record class DeckItemViewModel
 {
     public DeckId Id { get; }
     public string Name { get; }
@@ -36,16 +36,11 @@ public class DeckItemViewModel
         HasMultipleCards = cardCount > 2;
     }
 
-    private static (Color Color, string Icon) GetMatchingColorIcon(
-        DeckStyle style) => style switch
+    private static (Color Color, string Icon) GetMatchingColorIcon(DeckStyle style)
+        => style switch
         {
-            DeckStyle.Main =>
-            (Color.FromArgb("#DBADFF"), "sparkle.png"),
-
-            DeckStyle.Game =>
-            (Color.FromArgb("#0F45A8"), "gamepad.png"),
-
-            _ =>
-            (Color.FromArgb("#8D8D8D"), "question.png")
+            DeckStyle.Main => (Color.FromArgb("#DBADFF"), "sparkle.png"),
+            DeckStyle.Game => (Color.FromArgb("#0F45A8"), "gamepad.png"),
+            _ => (Color.FromArgb("#8D8D8D"), "question.png")
         };
 }

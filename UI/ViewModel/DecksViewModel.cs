@@ -1,65 +1,89 @@
-﻿using ApplicationLayer;
+﻿using System.Collections.ObjectModel;
+using ApplicationLayer;
+using CommunityToolkit.Mvvm.Input;
 using Domain;
-using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Windows.Input;
 
 namespace UI;
 
-public class DecksViewModel
+public partial class DecksViewModel(DeckService decks, CardService cards, IDialogService dialogs)
 {
     public ObservableCollection<DeckItemViewModel> Decks { get; } = [];
-    public ICommand OpenDeckCommand { get; }
-    public ICommand CreateDeckCommand { get; }
-    public ICommand CreateCardCommand { get; }
-
-    private readonly DeckService _decks;
-    private readonly CardService _cards;
-    private readonly IDialogService _dialogs;
-
-    public DecksViewModel(DeckService decks, CardService cards, IDialogService dialogs)
-    {
-        _decks = decks;
-        _cards = cards;
-        _dialogs = dialogs;
-        OpenDeckCommand = new Command<DeckId>(async id => await OpenDeckAsync(id));
-        CreateDeckCommand = new Command(async () => await CreateDeckAsync());
-        CreateCardCommand = new Command(async () => await CreateCardAsync());
-    }
 
     public async Task LoadAsync()
     {
-        var decks = await _decks.GetAllAsync();
-        Decks.Clear();
-        foreach (var deck in decks)
-            Decks.Add(new DeckItemViewModel(deck.Id, deck.Name, deck.Count, deck.Style, deck.IsMain));
+        var all = await decks.GetAllAsync();
+
+        SyncDecks([.. all
+            .OrderByDescending(deck => deck.Count)
+            .ThenBy(deck => deck.Name)
+            .Select(CreateItem)]);
     }
 
+    [RelayCommand]
     private async Task OpenDeckAsync(DeckId deckId)
-    {
-        Debug.WriteLine(deckId);
-        await Shell.Current.GoToAsync($"{nameof(DeckPage)}?deckId={deckId.Value}");
-    }
+        => await Shell.Current.GoToAsync($"{nameof(DeckPage)}?deckId={deckId.Value}");
 
+    [RelayCommand]
     private async Task CreateDeckAsync()
     {
-        var name = await _dialogs.PromptNameAsync("Новая колода", "Название колоды");
+        var name = await dialogs.PromptDeckNameAsync();
 
         if (name is null)
             return;
 
-        await _decks.CreateAsync(name);
+        await decks.CreateAsync(name);
         await LoadAsync();
     }
 
+    [RelayCommand]
     private async Task CreateCardAsync()
     {
-        var name = await _dialogs.PromptNameAsync("Новая карта", "Название карты");
+        var name = await dialogs.PromptCardNameAsync();
 
         if (name is null)
             return;
 
-        await _cards.CreateAsync(name);
+        await cards.CreateAsync(name);
         await LoadAsync();
+    }
+
+    private static DeckItemViewModel CreateItem(Deck deck)
+        => new(deck.Id, deck.Name, deck.Count, deck.Style, deck.IsMain);
+
+    private void SyncDecks(IReadOnlyList<DeckItemViewModel> ordered)
+    {
+        for (var index = 0; index < ordered.Count; index++)
+            SyncAt(index, ordered[index]);
+
+        while (Decks.Count > ordered.Count)
+            Decks.RemoveAt(Decks.Count - 1);
+    }
+
+    private void SyncAt(int index, DeckItemViewModel expected)
+    {
+        var current = GetIndexOf(expected.Id);
+
+        if (current < 0)
+        {
+            Decks.Insert(index, expected);
+            return;
+        }
+
+        if (current != index)
+            Decks.Move(current, index);
+
+        if (!Decks[index].Equals(expected))
+            Decks[index] = expected;
+    }
+
+    private int GetIndexOf(DeckId id)
+    {
+        for (var index = 0; index < Decks.Count; index++)
+        {
+            if (Decks[index].Id == id)
+                return index;
+        }
+
+        return -1;
     }
 }
