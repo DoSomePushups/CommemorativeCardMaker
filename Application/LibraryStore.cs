@@ -50,15 +50,15 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
         model.Decks.Remove(id);
     }
 
-    public async Task<IReadOnlyList<CompletionCard>> GetByIdsAsync(
+    public async Task<IReadOnlyList<ICard>> GetByIdsAsync(
         IEnumerable<CardId> ids,
         CancellationToken ct = default)
     {
         var model = await GetModelAsync(ct);
-        return [.. ids.Select(id => model.Cards.GetValueOrDefault(id)).OfType<CompletionCard>()];
+        return [.. ids.Select(id => model.Cards.GetValueOrDefault(id)).OfType<ICard>()];
     }
 
-    public async Task UpsertAsync(CompletionCard card, CancellationToken ct = default)
+    public async Task UpsertAsync(ICard card, CancellationToken ct = default)
     {
         var model = await GetModelAsync(ct);
         model.Cards[card.Id] = card;
@@ -79,7 +79,7 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
         {
             var library = new LibraryDto(
                 LibraryDto.CurrentVersion,
-                [.. model.Cards.Values.Select(CompletionCardMapper.ConvertToDto)],
+                [.. model.Cards.Values.Select(CardMapper.ConvertToDto)],
                 [.. model.Decks.Values.Select(DeckMapper.ConvertToDto)]);
 
             await storage.SaveAsync(library, ct);
@@ -110,7 +110,7 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
 
         foreach (var dto in library.Cards)
         {
-            var card = CompletionCardMapper.ConvertToDomain(dto);
+            var card = CardMapper.ConvertToDomain(dto);
             model.Cards.Add(card.Id, card);
         }
 
@@ -136,7 +136,7 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
     private sealed class Model
     {
         public Dictionary<DeckId, Deck> Decks { get; } = [];
-        public Dictionary<CardId, CompletionCard> Cards { get; } = [];
+        public Dictionary<CardId, ICard> Cards { get; } = [];
         public Deck? Main { get; set; }
     }
 }

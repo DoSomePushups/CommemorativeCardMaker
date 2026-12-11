@@ -7,7 +7,7 @@ public sealed class CardService(
     IDeckRepository decks,
     ILibrarySaver library)
 {
-    public Task<IReadOnlyList<CompletionCard>> GetByIdsAsync(
+    public Task<IReadOnlyList<ICard>> GetByIdsAsync(
         IEnumerable<CardId> ids, CancellationToken ct = default)
         => cards.GetByIdsAsync(ids, ct);
 
@@ -29,7 +29,7 @@ public sealed class CardService(
         return card;
     }
 
-    public async Task SaveAsync(CompletionCard card, CancellationToken ct = default)
+    public async Task SaveAsync(ICard card, CancellationToken ct = default)
     {
         await cards.UpsertAsync(card, ct);
         await library.SaveAsync(ct);

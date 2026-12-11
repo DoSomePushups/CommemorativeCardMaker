@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Domain;
+using Infrastructure;
 
-namespace ApplicationLayer.Mapping.Interfaces
+namespace ApplicationLayer;
+
+internal interface ICardKindMapper
 {
-    internal class ICardKindMapper
-    {
-    }
+    public CardKind Kind { get; }
+
+    public CardDto ConvertToDto(ICard card);
+    public ICard ConvertToDomain(CardDto dto);
 }
