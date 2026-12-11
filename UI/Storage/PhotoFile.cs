@@ -1,0 +1,11 @@
+﻿namespace UI;
+
+public static class PhotoFile
+{
+    private const string FolderName = "photos";
+
+    public static string GetDirectory() => Path.Combine(FileSystem.AppDataDirectory, FolderName);
+
+    public static string GetPath(string? fileName) =>
+        fileName is null ? string.Empty : Path.Combine(GetDirectory(), fileName);
+}
