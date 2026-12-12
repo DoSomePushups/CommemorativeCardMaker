@@ -6,10 +6,14 @@ public class PhotoCard(
     IEnumerable<CardAttribute>? attributes = null)
     : Card<PhotoCard>(name, attributes, id)
 {
+    public string? Photo => FindAttribute<PhotoAttribute>(AttributeKind.Photo)?.Value;
+
     public override CardKind Kind => CardKind.Photo;
     public override CardFormat Format => new(480, 370);
-
-    public string? Photo => FindAttribute<PhotoAttribute>(AttributeKind.Photo)?.Value;
+    public override IReadOnlySet<AttributeKind> AllowedAttributes { get; } = new HashSet<AttributeKind>
+    {
+        AttributeKind.Photo
+    };
 
     protected override PhotoCard Self => this;
 }

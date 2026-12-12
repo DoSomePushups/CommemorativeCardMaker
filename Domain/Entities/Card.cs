@@ -1,22 +1,29 @@
 ﻿namespace Domain;
 
-public abstract class Card<TCard>(
-    string name,
-    IEnumerable<CardAttribute>? attributes = null,
-    CardId? id = null)
-    : Entity<CardId>(id ?? new(Guid.NewGuid())), ICard
+public abstract class Card<TCard> : Entity<CardId>, ICard
     where TCard : Card<TCard>
 {
-    private readonly Dictionary<AttributeKind, CardAttribute> _attributes =
-        attributes?.ToDictionary(attribute => attribute.Kind) ?? [];
+    private readonly Dictionary<AttributeKind, CardAttribute> _attributes;
     public IReadOnlyDictionary<AttributeKind, CardAttribute> Attributes => _attributes;
 
-    public string Name { get; private set; } = ValidationService.ValidateName(name);
+    public string Name { get; private set; }
 
     public abstract CardKind Kind { get; }
     public abstract CardFormat Format { get; }
+    public abstract IReadOnlySet<AttributeKind> AllowedAttributes { get; }
 
     protected abstract TCard Self { get; }
+
+    protected Card(
+        string name,
+        IEnumerable<CardAttribute>? attributes = null,
+        CardId? id = null)
+        : base(id ?? new(Guid.NewGuid()))
+    {
+        Name = ValidationService.ValidateName(name);
+        _attributes = [];
+        AddAttributes(attributes ?? []);
+    }
 
     public TCard ChangeName(string name)
     {
@@ -27,6 +34,9 @@ public abstract class Card<TCard>(
 
     public TCard AddAttribute(CardAttribute attribute)
     {
+        if (!AllowedAttributes.Contains(attribute.Kind))
+            throw new InvalidOperationException($"{Kind} can't hold {attribute.Kind}");
+
         _attributes[attribute.Kind] = attribute;
         return Self;
     }
@@ -34,7 +44,7 @@ public abstract class Card<TCard>(
     public TCard AddAttributes(IEnumerable<CardAttribute> attributes)
     {
         foreach (var attribute in attributes)
-            _attributes[attribute.Kind] = attribute;
+            AddAttribute(attribute);
         return Self;
     }
 
