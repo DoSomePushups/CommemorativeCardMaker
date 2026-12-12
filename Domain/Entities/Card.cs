@@ -27,8 +27,7 @@ public abstract class Card<TCard> : Entity<CardId>, ICard
 
     public TCard ChangeName(string name)
     {
-        ArgumentNullException.ThrowIfNull(name);
-        Name = name;
+        Name = ValidationService.ValidateName(name);
         return Self;
     }
 
@@ -53,6 +52,12 @@ public abstract class Card<TCard> : Entity<CardId>, ICard
         _attributes.Remove(kind);
         return Self;
     }
+
+    void ICard.SetName(string name) => ChangeName(name);
+
+    void ICard.SetAttribute(CardAttribute attribute) => AddAttribute(attribute);
+
+    void ICard.RemoveAttribute(AttributeKind kind) => RemoveAttribute(kind);
 
     protected TAttribute? FindAttribute<TAttribute>(AttributeKind kind)
         where TAttribute : CardAttribute
