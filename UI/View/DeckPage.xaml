@@ -106,11 +106,11 @@
                 <VerticalStackLayout Spacing="8">
                     <Border
                         BackgroundColor="#EFE7FD"
-                        HeightRequest="200"
+                        HeightRequest="{Binding PhotoHeight}"
                         StrokeShape="RoundRectangle 8"
                         StrokeThickness="0">
                         <Image
-                            Aspect="AspectFit"
+                            Aspect="AspectFill"
                             IsVisible="{Binding HasPhoto}"
                             Source="{Binding PhotoSource}" />
                     </Border>

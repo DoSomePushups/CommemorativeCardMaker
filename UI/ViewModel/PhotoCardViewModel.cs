@@ -4,6 +4,9 @@ namespace UI;
 
 public sealed class PhotoCardViewModel(PhotoCard card) : CardViewModel(card)
 {
-    public string PhotoSource { get; } = PhotoFile.GetPath(card.Photo);
-    public bool HasPhoto { get; } = card.Photo is not null;
+    private const int LabelHeight = 100;
+
+    public string PhotoSource => PhotoFile.GetPath(card.Photo);
+    public bool HasPhoto => card.Photo is not null;
+    public int PhotoHeight => Height - LabelHeight;
 }

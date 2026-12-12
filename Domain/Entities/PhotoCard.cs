@@ -7,7 +7,7 @@ public class PhotoCard(
     : Card<PhotoCard>(name, attributes, id)
 {
     public override CardKind Kind => CardKind.Photo;
-    public override CardFormat Format => new(420, 300);
+    public override CardFormat Format => new(480, 370);
 
     public string? Photo => FindAttribute<PhotoAttribute>(AttributeKind.Photo)?.Value;
 

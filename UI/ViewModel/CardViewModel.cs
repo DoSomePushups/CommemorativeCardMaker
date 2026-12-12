@@ -4,9 +4,9 @@ namespace UI;
 
 public abstract class CardViewModel(ICard card)
 {
-    public CardId Id { get; } = card.Id;
-    public string Name { get; } = card.Name;
-    public CardKind Kind { get; } = card.Kind;
-    public int Width { get; } = card.Format.Width;
-    public int Height { get; } = card.Format.Height;
+    public CardId Id => card.Id;
+    public string Name => card.Name;
+    public CardKind Kind => card.Kind;
+    public int Width => card.Format.Width;
+    public int Height => card.Format.Height;
 }

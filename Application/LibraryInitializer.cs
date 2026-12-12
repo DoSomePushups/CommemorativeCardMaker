@@ -21,10 +21,14 @@ public sealed class LibraryInitializer(
             new CategoryAttribute(WorkCategory.Book)
         ]);
 
+        var examplePhoto = new PhotoCard("Example", attributes: [new PhotoAttribute("example.jpg")]);
+
         var main = new Deck("Main", DeckStyle.Main, isMain: true);
         main.AddCard(example.Id);
+        main.AddCard(examplePhoto.Id);
 
         await cards.UpsertAsync(example, ct);
+        await cards.UpsertAsync(examplePhoto, ct);
         await decks.UpsertAsync(main, ct);
         await library.SaveAsync(ct);
     }
