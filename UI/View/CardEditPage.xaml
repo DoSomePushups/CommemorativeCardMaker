@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="UI.CardEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:UI"
+    Title="Карточка"
+    x:DataType="local:CardEditViewModel"
+    BackgroundColor="#F7F5FC">
+
+    <ContentPage.Resources>
+        <local:KindAllowedConverter x:Key="KindAllowed" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="48,32" Spacing="16">
+
+            <Label
+                FontSize="13"
+                Text="← Назад"
+                TextColor="#8D65CB">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="28"
+                Text="Карточка"
+                TextColor="#1E1B2E" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    FontSize="12"
+                    Text="Название"
+                    TextColor="#615A72" />
+                <Border
+                    Padding="12,0"
+                    BackgroundColor="White"
+                    Stroke="#E8E3F3"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1">
+                    <Entry
+                        BackgroundColor="Transparent"
+                        FontSize="14"
+                        Text="{Binding Name}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Author}" Spacing="4">
+                <Label
+                    FontSize="12"
+                    Text="Автор"
+                    TextColor="#615A72" />
+                <Border
+                    Padding="12,0"
+                    BackgroundColor="White"
+                    Stroke="#E8E3F3"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1">
+                    <Entry
+                        BackgroundColor="Transparent"
+                        FontSize="14"
+                        Text="{Binding Author}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Review}" Spacing="4">
+                <Label
+                    FontSize="12"
+                    Text="Отзыв"
+                    TextColor="#615A72" />
+                <Border
+                    Padding="12,8"
+                    BackgroundColor="White"
+                    Stroke="#E8E3F3"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="1">
+                    <Editor
+                        AutoSize="TextChanges"
+                        BackgroundColor="Transparent"
+                        FontSize="14"
+                        MinimumHeightRequest="100"
+                        Text="{Binding Review}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Rating}" Spacing="4">
+                <Label
+                    FontSize="12"
+                    Text="{Binding Rating, StringFormat='Оценка: {0} (0 — не задана)'}"
+                    TextColor="#615A72" />
+                <Slider
+                    Maximum="10"
+                    Minimum="0"
+                    Value="{Binding Rating}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Category}" Spacing="4">
+                <Label
+                    FontSize="12"
+                    Text="Категория"
+                    TextColor="#615A72" />
+                <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=CompletionDate}" Spacing="4">
+                <CheckBox IsChecked="{Binding HasCompletedOn}" />
+                <Label
+                    FontSize="12"
+                    Text="Дата завершения"
+                    TextColor="#615A72" />
+                <DatePicker Date="{Binding CompletedOn}" IsEnabled="{Binding HasCompletedOn}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Cover}" Spacing="8">
+                <Label
+                    FontSize="12"
+                    Text="Обложка"
+                    TextColor="#615A72" />
+                <Image
+                    Aspect="AspectFit"
+                    HeightRequest="160"
+                    Source="{Binding CoverPath}" />
+                <Button
+                    BackgroundColor="#8D65CB"
+                    Command="{Binding PickCoverCommand}"
+                    CornerRadius="10"
+                    Text="Выбрать обложку"
+                    TextColor="White" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Photo}" Spacing="8">
+                <Label
+                    FontSize="12"
+                    Text="Фото"
+                    TextColor="#615A72" />
+                <Image
+                    Aspect="AspectFit"
+                    HeightRequest="200"
+                    Source="{Binding PhotoPath}" />
+                <Button
+                    BackgroundColor="#8D65CB"
+                    Command="{Binding PickPhotoCommand}"
+                    CornerRadius="10"
+                    Text="Выбрать фото"
+                    TextColor="White" />
+            </VerticalStackLayout>
+
+            <Button
+                BackgroundColor="#8D65CB"
+                Command="{Binding SaveCommand}"
+                CornerRadius="10"
+                FontAttributes="Bold"
+                HeightRequest="44"
+                Text="Сохранить"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
