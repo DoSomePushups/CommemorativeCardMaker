@@ -7,6 +7,7 @@ public interface ICard
     public CardKind Kind { get; }
     public CardFormat Format { get; }
     public IReadOnlyDictionary<AttributeKind, CardAttribute> Attributes { get; }
+    public IReadOnlySet<AttributeKind> AllowedAttributes { get; }
 
     public void SetName(string name);
     public void SetAttribute(CardAttribute attribute);
