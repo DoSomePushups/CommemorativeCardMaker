@@ -21,4 +21,18 @@ public static class PhotoFile
 
         return fileName;
     }
+
+    public static async Task EnsureSeededAsync(string assetName)
+    {
+        var path = GetPath(assetName);
+
+        if (File.Exists(path))
+            return;
+
+        Directory.CreateDirectory(GetDirectory());
+
+        await using var source = await FileSystem.OpenAppPackageFileAsync(assetName);
+        await using var target = File.Create(path);
+        await source.CopyToAsync(target);
+    }
 }
