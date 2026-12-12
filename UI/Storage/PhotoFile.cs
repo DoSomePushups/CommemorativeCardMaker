@@ -8,4 +8,17 @@ public static class PhotoFile
 
     public static string GetPath(string? fileName) =>
         fileName is null ? string.Empty : Path.Combine(GetDirectory(), fileName);
+
+    public static async Task<string> SaveAsync(Stream source, string originalName)
+    {
+        var directory = GetDirectory();
+        Directory.CreateDirectory(directory);
+
+        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(originalName)}";
+
+        await using var target = File.Create(Path.Combine(directory, fileName));
+        await source.CopyToAsync(target);
+
+        return fileName;
+    }
 }
