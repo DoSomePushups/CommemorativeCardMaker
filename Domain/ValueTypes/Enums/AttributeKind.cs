@@ -5,5 +5,7 @@ public enum AttributeKind
     Author,
     Rating,
     Category,
-    Photo
+    Photo,
+    Review,
+    CompletionDate
 }
