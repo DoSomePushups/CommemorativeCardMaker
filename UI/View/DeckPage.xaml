@@ -9,6 +9,127 @@
     x:DataType="local:DeckViewModel"
     BackgroundColor="#F7F5FC">
 
+    <ContentPage.Resources>
+        <DataTemplate x:Key="CompletionCardTemplate" x:DataType="local:CompletionCardViewModel">
+
+            <Border
+                Margin="8,0,8,24"
+                Padding="10"
+                BackgroundColor="White"
+                HeightRequest="{Binding Height}"
+                Stroke="#EEE9F4"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="1"
+                WidthRequest="{Binding Width}">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Border
+                        BackgroundColor="#D7C7EE"
+                        HeightRequest="105"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0">
+
+                        <Grid>
+
+                            <Border
+                                BackgroundColor="#9782B0"
+                                HeightRequest="82"
+                                HorizontalOptions="Center"
+                                StrokeThickness="0"
+                                VerticalOptions="Center"
+                                WidthRequest="54">
+
+                                <Grid>
+
+                                    <Ellipse
+                                        Margin="0,12,0,0"
+                                        Fill="#F7E9E4"
+                                        HeightRequest="28"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Start"
+                                        WidthRequest="28" />
+
+                                    <Label
+                                        FontSize="34"
+                                        HorizontalTextAlignment="Center"
+                                        Text="◆"
+                                        TextColor="#C5B5CB"
+                                        VerticalOptions="End" />
+
+                                </Grid>
+                            </Border>
+
+                        </Grid>
+                    </Border>
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="2"
+                        Text="{Binding Name}"
+                        TextColor="#1E1B2E" />
+
+                    <Label
+                        FontSize="9"
+                        IsVisible="{Binding HasAuthor}"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="1"
+                        Text="{Binding Author}"
+                        TextColor="#8B8698" />
+                    <Label
+                        FontSize="10"
+                        IsVisible="{Binding HasRating}"
+                        Text="{Binding Rating}"
+                        TextColor="#9674C9" />
+
+                    <Label
+                        FontSize="9"
+                        Text="Добавлено 10.11.2026"
+                        TextColor="#B2ACBA" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </DataTemplate>
+        <DataTemplate x:Key="PhotoCardTemplate" x:DataType="local:PhotoCardViewModel">
+            <Border
+                Margin="8,0,8,24"
+                Padding="10"
+                BackgroundColor="White"
+                HeightRequest="{Binding Height}"
+                Stroke="#EEE9F4"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="1"
+                WidthRequest="{Binding Width}">
+                <VerticalStackLayout Spacing="8">
+                    <Border
+                        BackgroundColor="#EFE7FD"
+                        HeightRequest="200"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0">
+                        <Image
+                            Aspect="AspectFit"
+                            IsVisible="{Binding HasPhoto}"
+                            Source="{Binding PhotoSource}" />
+                    </Border>
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="2"
+                        Text="{Binding Name}"
+                        TextColor="#1E1B2E" />
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+        <local:CardTemplateSelector
+            x:Key="CardTemplates"
+            CompletionTemplate="{StaticResource CompletionCardTemplate}"
+            PhotoTemplate="{StaticResource PhotoCardTemplate}" />
+    </ContentPage.Resources>
+
     <ScrollView>
 
         <VerticalStackLayout Padding="48,32" Spacing="16">
@@ -67,98 +188,11 @@
                 Margin="0,12,0,0"
                 AlignContent="SpaceEvenly"
                 AlignItems="Start"
+                BindableLayout.ItemTemplateSelector="{StaticResource CardTemplates}"
                 BindableLayout.ItemsSource="{Binding Cards}"
                 Direction="Row"
                 JustifyContent="Center"
-                Wrap="Wrap">
-
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="local:CardViewModel">
-
-                        <Border
-                            Margin="8,0,8,24"
-                            Padding="10"
-                            BackgroundColor="White"
-                            HeightRequest="420"
-                            Stroke="#EEE9F4"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="1"
-                            WidthRequest="300">
-
-                            <VerticalStackLayout Spacing="5">
-
-                                <Border
-                                    BackgroundColor="#D7C7EE"
-                                    HeightRequest="105"
-                                    StrokeShape="RoundRectangle 8"
-                                    StrokeThickness="0">
-
-                                    <Grid>
-
-                                        <Border
-                                            BackgroundColor="#9782B0"
-                                            HeightRequest="82"
-                                            HorizontalOptions="Center"
-                                            StrokeThickness="0"
-                                            VerticalOptions="Center"
-                                            WidthRequest="54">
-
-                                            <Grid>
-
-                                                <Ellipse
-                                                    Margin="0,12,0,0"
-                                                    Fill="#F7E9E4"
-                                                    HeightRequest="28"
-                                                    HorizontalOptions="Center"
-                                                    VerticalOptions="Start"
-                                                    WidthRequest="28" />
-
-                                                <Label
-                                                    FontSize="34"
-                                                    HorizontalTextAlignment="Center"
-                                                    Text="◆"
-                                                    TextColor="#C5B5CB"
-                                                    VerticalOptions="End" />
-
-                                            </Grid>
-                                        </Border>
-
-                                    </Grid>
-                                </Border>
-
-                                <Label
-                                    FontAttributes="Bold"
-                                    FontSize="20"
-                                    LineBreakMode="TailTruncation"
-                                    MaxLines="2"
-                                    Text="{Binding Name}"
-                                    TextColor="#1E1B2E" />
-
-                                <Label
-                                    FontSize="9"
-                                    IsVisible="{Binding HasAuthor}"
-                                    LineBreakMode="TailTruncation"
-                                    MaxLines="1"
-                                    Text="{Binding Author}"
-                                    TextColor="#8B8698" />
-                                <Label
-                                    FontSize="10"
-                                    IsVisible="{Binding HasRating}"
-                                    Text="{Binding Rating}"
-                                    TextColor="#9674C9" />
-
-                                <Label
-                                    FontSize="9"
-                                    Text="Добавлено 10.11.2026"
-                                    TextColor="#B2ACBA" />
-
-                            </VerticalStackLayout>
-                        </Border>
-
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-
-            </FlexLayout>
+                Wrap="Wrap" />
 
             <Label
                 FontSize="11"
