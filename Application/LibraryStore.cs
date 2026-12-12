@@ -15,6 +15,12 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
         return [.. model.Decks.Values];
     }
 
+    public async Task<ICard?> FindByIdAsync(CardId id, CancellationToken ct = default)
+    {
+        var model = await GetModelAsync(ct);
+        return model.Cards.GetValueOrDefault(id);
+    }
+
     public async Task<Deck?> FindByIdAsync(DeckId id, CancellationToken ct = default)
     {
         var model = await GetModelAsync(ct);

@@ -7,6 +7,10 @@ public sealed class CardService(
     IDeckRepository decks,
     ILibrarySaver library)
 {
+    public async Task<ICard> GetAsync(CardId id, CancellationToken ct = default)
+    => await cards.FindByIdAsync(id, ct)
+        ?? throw new InvalidOperationException($"Card with id {id} wasn't found");
+
     public Task<IReadOnlyList<ICard>> GetByIdsAsync(
         IEnumerable<CardId> ids, CancellationToken ct = default)
         => cards.GetByIdsAsync(ids, ct);
