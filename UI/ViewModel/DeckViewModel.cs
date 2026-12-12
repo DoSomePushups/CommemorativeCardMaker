@@ -60,6 +60,10 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         Caption = DeckCaption.Build(Cards.Count, _isMain);
     }
 
+    [RelayCommand]
+    private async Task OpenCardAsync(CardId cardId)
+        => await Shell.Current.GoToAsync($"{nameof(CardEditPage)}?cardId={cardId.Value}");
+
     private DeckId GetDeckId()
         => _deckId ?? throw new InvalidOperationException("deckId wasn't applied before loading");
 }

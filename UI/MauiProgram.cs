@@ -54,8 +54,11 @@ public static class MauiProgram
     private static void AddServicesUI(MauiAppBuilder builder)
         => builder.Services
         .AddSingleton<IDialogService, DialogService>()
+        .AddSingleton<IImagePicker, ImagePicker>()
         .AddTransient<DecksViewModel>()
         .AddTransient<DeckViewModel>()
+        .AddTransient<CardEditViewModel>()
         .AddTransient<MainPage>()
-        .AddTransient<DeckPage>();
+        .AddTransient<DeckPage>()
+        .AddTransient<CardEditPage>();
 }
