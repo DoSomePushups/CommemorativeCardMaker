@@ -40,7 +40,7 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         Cards.Clear();
 
         foreach (var card in deckCards)
-            Cards.Add(new CardViewModel(card.Id, card.Name, card.Author, card.Rating));
+            Cards.Add(CardViewModelFactory.Create(card));
 
         Name = deck.Name;
         Caption = DeckCaption.Build(Cards.Count, _isMain);
@@ -56,7 +56,7 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
 
         var card = await cards.CreateAsync(name, GetDeckId());
 
-        Cards.Add(new CardViewModel(card.Id, card.Name, card.Author, card.Rating));
+        Cards.Add(CardViewModelFactory.Create(card));
         Caption = DeckCaption.Build(Cards.Count, _isMain);
     }
 

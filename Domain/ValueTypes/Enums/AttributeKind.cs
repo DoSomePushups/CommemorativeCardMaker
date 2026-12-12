@@ -4,5 +4,6 @@ public enum AttributeKind
 {
     Author,
     Rating,
-    Category
+    Category,
+    Photo
 }

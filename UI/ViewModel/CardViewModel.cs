@@ -2,12 +2,11 @@
 
 namespace UI;
 
-public class CardViewModel(CardId id, string name, string? author, int? rating)
+public abstract class CardViewModel(ICard card)
 {
-    public CardId Id { get; } = id;
-    public string Name { get; } = name;
-    public string Author { get; } = author ?? string.Empty;
-    public string Rating { get; } = rating is not null ? $"★ {rating}" : string.Empty;
-    public bool HasAuthor { get; } = author is not null;
-    public bool HasRating { get; } = rating is not null;
+    public CardId Id => card.Id;
+    public string Name => card.Name;
+    public CardKind Kind => card.Kind;
+    public int Width => card.Format.Width;
+    public int Height => card.Format.Height;
 }
