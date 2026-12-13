@@ -3,8 +3,9 @@
 public class PhotoCard(
     string name,
     CardId? id = null,
-    IEnumerable<CardAttribute>? attributes = null)
-    : Card<PhotoCard>(name, attributes, id)
+    IEnumerable<CardAttribute>? attributes = null,
+    DateOnly createdAt = default)
+    : Card<PhotoCard>(name, attributes, id, createdAt)
 {
     public string? Photo => FindAttribute<PhotoAttribute>(AttributeKind.Photo)?.Value;
 

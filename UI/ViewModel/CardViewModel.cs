@@ -4,6 +4,7 @@ namespace UI;
 
 public abstract class CardViewModel(ICard card)
 {
+    public DateOnly CreatedAt => card.CreatedAt;
     public CardId Id => card.Id;
     public string Name => card.Name;
     public CardKind Kind => card.Kind;

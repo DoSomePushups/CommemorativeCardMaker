@@ -118,7 +118,7 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
             as CompletionDateAttribute;
 
         HasCompletedOn = date is not null;
-        CompletedOn = date?.Value.ToDateTime(TimeOnly.MinValue) ?? DateTime.Today;
+        CompletedOn = (date?.Value ?? card.CreatedAt).ToDateTime(TimeOnly.MinValue);
     }
 
     private void LoadImages(ICard card)
