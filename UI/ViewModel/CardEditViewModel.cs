@@ -9,6 +9,7 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
 {
     private readonly CardService _cards;
     private readonly IImagePicker _images;
+    private readonly IDialogService _dialogs;
     private ICard? _card;
 
     [ObservableProperty]
@@ -43,10 +44,11 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
 
     public IReadOnlyList<WorkCategory> Categories { get; } = Enum.GetValues<WorkCategory>();
 
-    public CardEditViewModel(CardService cards, IImagePicker images)
+    public CardEditViewModel(CardService cards, IImagePicker images, IDialogService dialogs)
     {
         _cards = cards;
         _images = images;
+        _dialogs = dialogs;
     }
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
@@ -89,6 +91,17 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
 
     [RelayCommand]
     private async Task PickPhotoAsync() => PhotoPath = await PickImageAsync(PhotoPath);
+
+    [RelayCommand]
+    private async Task DeleteAsync()
+    {
+        var card = _card ?? throw new InvalidOperationException("Card wasn't loaded");
+        if (!await _dialogs.ConfirmDeleteCardAsync(card.Name))
+            return;
+
+        await _cards.DeleteAsync(card.Id);
+        await Shell.Current.GoToAsync("..");
+    }
 
     [RelayCommand]
     private async Task SaveAsync()
