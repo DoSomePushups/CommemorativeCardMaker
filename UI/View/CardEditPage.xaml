@@ -157,6 +157,14 @@
                 Text="Сохранить"
                 TextColor="White" />
 
+            <Button
+                BackgroundColor="Transparent"
+                Command="{Binding DeleteCommand}"
+                CornerRadius="10"
+                HeightRequest="44"
+                Text="Удалить карточку"
+                TextColor="#B43D50" />
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

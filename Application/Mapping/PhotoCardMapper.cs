@@ -11,10 +11,12 @@ internal sealed class PhotoCardMapper : ICardKindMapper
         card.Id.Value,
         CardKind.Photo.ToString(),
         card.Name,
-        [.. card.Attributes.Values.Select(AttributeMapper.ConvertToDto)]);
+        [.. card.Attributes.Values.Select(AttributeMapper.ConvertToDto)],
+        card.CreatedAt);
 
     public ICard ConvertToDomain(CardDto dto) => new PhotoCard(
         dto.Name,
         new CardId(dto.Id),
-        [.. dto.Attributes.Select(AttributeMapper.ConvertToDomain)]);
+        [.. dto.Attributes.Select(AttributeMapper.ConvertToDomain)],
+        dto.CreatedAt);
 }

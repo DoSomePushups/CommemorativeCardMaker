@@ -2,6 +2,7 @@
 
 public interface ICard
 {
+    public DateOnly CreatedAt { get; }
     public CardId Id { get; }
     public string Name { get; }
     public CardKind Kind { get; }
