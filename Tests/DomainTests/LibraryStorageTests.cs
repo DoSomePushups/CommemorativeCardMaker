@@ -10,6 +10,37 @@ public class LibraryStorageTests : IDisposable
     private string FilePath => Path.Combine(directory, "library.json");
     private LibraryStore OpenStore() => new(new JsonLibraryStorage(FilePath));
 
+    [Theory]
+    [InlineData(CardKind.Completion)]
+    [InlineData(CardKind.Photo)]
+    public async Task CreateCardPersistsItsKindInMainAndTargetDeck(CardKind kind)
+    {
+        var store = OpenStore();
+        var main = new Deck("Main", isMain: true);
+        var target = new Deck("Target");
+        await store.UpsertAsync(main);
+        await store.UpsertAsync(target);
+        var card = await new CardService(store, store, store).CreateAsync("New", kind, target.Id);
+
+        var reloaded = OpenStore();
+        var loaded = await reloaded.FindByIdAsync(card.Id);
+        Assert.NotNull(loaded);
+        Assert.Equal(kind, loaded.Kind);
+        Assert.Contains(card.Id, (await reloaded.FindByIdAsync(main.Id))!.Cards);
+        Assert.Contains(card.Id, (await reloaded.FindByIdAsync(target.Id))!.Cards);
+    }
+
+    [Fact]
+    public async Task MissingTargetDoesNotLeaveCardInMemory()
+    {
+        var store = OpenStore();
+        var main = new Deck("Main", isMain: true);
+        await store.UpsertAsync(main);
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            new CardService(store, store, store).CreateAsync("New", CardKind.Photo, new DeckId(Guid.NewGuid())));
+        Assert.Empty(main.Cards);
+    }
+
     [Fact]
     public async Task CardsAndDeckMembershipSurviveReload()
     {
