@@ -4,5 +4,10 @@ public enum DeckStyle
 {
     Default,
     Main,
-    Game
+    Game,
+    Book, 
+    Movie, 
+    Travel, 
+    Birthday, 
+    Music
 }

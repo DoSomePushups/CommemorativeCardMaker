@@ -41,6 +41,11 @@ public sealed record class DeckItemViewModel
         {
             DeckStyle.Main => (Color.FromArgb("#DBADFF"), "sparkle.png"),
             DeckStyle.Game => (Color.FromArgb("#0F45A8"), "gamepad.png"),
+            DeckStyle.Book => (Color.FromArgb("#CDE3EF"), "sparkle.png"),
+            DeckStyle.Movie => (Color.FromArgb("#9BC8E6"), "gamepad.png"),
+            DeckStyle.Travel => (Color.FromArgb("#81D4A7"), "sparkle.png"),
+            DeckStyle.Birthday => (Color.FromArgb("#EAA7CB"), "gamepad.png"),
+            DeckStyle.Music => (Color.FromArgb("#A988E0"), "sparkle.png"),
             _ => (Color.FromArgb("#8D8D8D"), "question.png")
         };
 }

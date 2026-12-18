@@ -13,7 +13,10 @@ public class Deck(
 
     public string Name { get; private set; } = ValidationService.ValidateName(name);
 
-    public DeckStyle Style { get; } = style;
+    private DeckStyle _style = style;
+    public DeckStyle Style => _style;
+
+    public void ChangeStyle(DeckStyle style) => _style = style;
 
     public int Count => _cards.Count;
 
