@@ -35,4 +35,11 @@ public sealed class DeckService(IDeckRepository decks, ILibrarySaver library)
         await decks.RemoveAsync(id, ct);
         await library.SaveAsync(ct);
     }
+
+    public async Task ChangeStyleAsync(DeckId id, DeckStyle style)
+    {
+        var deck = await GetAsync(id);
+        deck.ChangeStyle(style);
+        await library.SaveAsync();
+    }
 }
