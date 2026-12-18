@@ -49,7 +49,11 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
         if (name is null)
             return;
 
-        await cards.CreateAsync(name);
+        var kind = await dialogs.PromptCardKindAsync();
+        if (kind is null)
+            return;
+
+        await cards.CreateAsync(name, kind.Value);
         await LoadAsync();
     }
 

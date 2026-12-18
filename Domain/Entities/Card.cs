@@ -6,6 +6,7 @@ public abstract class Card<TCard> : Entity<CardId>, ICard
     private readonly Dictionary<AttributeKind, CardAttribute> _attributes;
     public IReadOnlyDictionary<AttributeKind, CardAttribute> Attributes => _attributes;
 
+    public DateOnly CreatedAt { get; }
     public string Name { get; private set; }
 
     public abstract CardKind Kind { get; }
@@ -17,10 +18,12 @@ public abstract class Card<TCard> : Entity<CardId>, ICard
     protected Card(
         string name,
         IEnumerable<CardAttribute>? attributes = null,
-        CardId? id = null)
+        CardId? id = null,
+        DateOnly createdAt = default)
         : base(id ?? new(Guid.NewGuid()))
     {
         Name = ValidationService.ValidateName(name);
+        CreatedAt = createdAt == default ? DateOnly.FromDateTime(DateTime.Today) : createdAt;
         _attributes = [];
         AddAttributes(attributes ?? []);
     }

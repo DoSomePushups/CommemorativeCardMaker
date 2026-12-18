@@ -36,8 +36,10 @@
                         StrokeThickness="0">
 
                         <Grid>
+                            <Image Aspect="AspectFill" IsVisible="{Binding HasPhoto}" Source="{Binding PhotoSource}" />
 
                             <Border
+                                IsVisible="{Binding ShowPlaceholder}"
                                 BackgroundColor="#9782B0"
                                 HeightRequest="82"
                                 HorizontalOptions="Center"
@@ -91,7 +93,7 @@
 
                     <Label
                         FontSize="9"
-                        Text="Добавлено 10.11.2026"
+                        Text="{Binding CreatedAt, StringFormat='Добавлено {0:dd.MM.yyyy}'}"
                         TextColor="#B2ACBA" />
 
                 </VerticalStackLayout>
@@ -199,6 +201,7 @@
                 AlignContent="SpaceEvenly"
                 AlignItems="Start"
                 BindableLayout.ItemTemplateSelector="{StaticResource CardTemplates}"
+                BindableLayout.EmptyView="Карточек пока нет"
                 BindableLayout.ItemsSource="{Binding Cards}"
                 Direction="Row"
                 JustifyContent="Center"
