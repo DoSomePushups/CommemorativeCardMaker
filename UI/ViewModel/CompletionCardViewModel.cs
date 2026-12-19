@@ -5,7 +5,7 @@ namespace UI;
 public sealed class CompletionCardViewModel(CompletionCard card) : CardViewModel(card)
 {
     public string PhotoSource { get; } = PhotoFile.GetPath(card.Photo);
-    public bool HasPhoto { get; } = File.Exists(PhotoFile.GetPath(card.Photo));
+    public bool HasPhoto { get; } = PhotoFile.Exists(card.Photo);
     public bool ShowPlaceholder => !HasPhoto;
     public string Author => card.Author ?? string.Empty;
     public string Rating => card.Rating is { } rating ? $"★ {rating}" : string.Empty;

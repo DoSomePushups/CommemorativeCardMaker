@@ -6,8 +6,8 @@ public static class PhotoFile
 
     public static string GetDirectory() => Path.Combine(FileSystem.AppDataDirectory, FolderName);
 
-    public static string GetPath(string? fileName) =>
-        fileName is null ? string.Empty : Path.Combine(GetDirectory(), fileName);
+    public static string GetPath(string? fileName)
+        => fileName is null ? string.Empty : Path.Combine(GetDirectory(), fileName);
 
     public static async Task<string> SaveAsync(Stream source, string originalName)
     {
@@ -35,4 +35,7 @@ public static class PhotoFile
         await using var target = File.Create(path);
         await source.CopyToAsync(target);
     }
+
+    public static bool Exists(string? fileName)
+        => fileName is not null && File.Exists(GetPath(fileName));
 }
