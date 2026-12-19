@@ -1,7 +1,7 @@
-﻿using System.Collections.ObjectModel;
-using ApplicationLayer;
+﻿using ApplicationLayer;
 using CommunityToolkit.Mvvm.Input;
 using Domain;
+using System.Collections.ObjectModel;
 
 namespace UI;
 
@@ -31,7 +31,12 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
         if (name is null)
             return;
 
-        await decks.CreateAsync(name);
+        var style = await dialogs.PromptDeckStyleAsync();
+
+        if (style is null)
+            return;
+
+        await decks.CreateAsync(name, style.Value);
         await LoadAsync();
     }
 
@@ -43,7 +48,11 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
         if (name is null)
             return;
 
-        await cards.CreateAsync(name);
+        var kind = await dialogs.PromptCardKindAsync();
+        if (kind is null)
+            return;
+
+        await cards.CreateAsync(name, kind.Value);
         await LoadAsync();
     }
 

@@ -28,7 +28,9 @@ internal static class AttributeMapper
         AttributeKind.Author => GetDefaultMapping<AuthorAttribute, string>(value => new AuthorAttribute(value)),
         AttributeKind.Rating => GetDefaultMapping<RatingAttribute, int>(value => new RatingAttribute(value)),
         AttributeKind.Category => GetDefaultMapping<CategoryAttribute, WorkCategory>(value => new CategoryAttribute(value)),
-        AttributeKind.Photo => GetDefaultMapping<PhotoAttribute, string>(value => new PhotoAttribute(value))
+        AttributeKind.Photo => GetDefaultMapping<PhotoAttribute, string>(value => new PhotoAttribute(value)),
+        AttributeKind.Review => GetDefaultMapping<ReviewAttribute, string>(value => new ReviewAttribute(value)),
+        AttributeKind.CompletionDate => GetDefaultMapping<CompletionDateAttribute, DateOnly>(value => new CompletionDateAttribute(value))
     };
 #pragma warning restore CS8524
 

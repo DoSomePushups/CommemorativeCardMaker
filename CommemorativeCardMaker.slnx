@@ -2,6 +2,7 @@
   <Project Path="Application/ApplicationLayer.csproj" />
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj" />
+  <Project Path="Tests/DomainTests/DomainTests.csproj" />
   <Project Path="UI/UI.csproj">
     <Deploy Solution="Debug|*" />
   </Project>

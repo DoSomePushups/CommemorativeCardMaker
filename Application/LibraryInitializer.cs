@@ -21,7 +21,7 @@ public sealed class LibraryInitializer(
             new CategoryAttribute(WorkCategory.Book)
         ]);
 
-        var examplePhoto = new PhotoCard("Example", attributes: [new PhotoAttribute("example.jpg")]);
+        var examplePhoto = new PhotoCard("Пример", attributes: [new PhotoAttribute("example.jpg")]);
 
         var main = new Deck("Main", DeckStyle.Main, isMain: true);
         main.AddCard(example.Id);

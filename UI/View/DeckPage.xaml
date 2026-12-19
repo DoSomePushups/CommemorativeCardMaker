@@ -5,6 +5,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:UI"
+    x:Name="deckPage"
     Title="Колода"
     x:DataType="local:DeckViewModel"
     BackgroundColor="#F7F5FC">
@@ -22,6 +23,10 @@
                 StrokeThickness="1"
                 WidthRequest="{Binding Width}">
 
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding BindingContext.OpenCardCommand, Source={x:Reference deckPage}}" CommandParameter="{Binding Id}" />
+                </Border.GestureRecognizers>
+
                 <VerticalStackLayout Spacing="5">
 
                     <Border
@@ -31,8 +36,10 @@
                         StrokeThickness="0">
 
                         <Grid>
+                            <Image Aspect="AspectFill" IsVisible="{Binding HasPhoto}" Source="{Binding PhotoSource}" />
 
                             <Border
+                                IsVisible="{Binding ShowPlaceholder}"
                                 BackgroundColor="#9782B0"
                                 HeightRequest="82"
                                 HorizontalOptions="Center"
@@ -86,7 +93,7 @@
 
                     <Label
                         FontSize="9"
-                        Text="Добавлено 10.11.2026"
+                        Text="{Binding CreatedAt, StringFormat='Добавлено {0:dd.MM.yyyy}'}"
                         TextColor="#B2ACBA" />
 
                 </VerticalStackLayout>
@@ -103,6 +110,11 @@
                 StrokeShape="RoundRectangle 12"
                 StrokeThickness="1"
                 WidthRequest="{Binding Width}">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding BindingContext.OpenCardCommand, Source={x:Reference deckPage}}" CommandParameter="{Binding Id}" />
+                </Border.GestureRecognizers>
+
                 <VerticalStackLayout Spacing="8">
                     <Border
                         BackgroundColor="#EFE7FD"
@@ -189,6 +201,7 @@
                 AlignContent="SpaceEvenly"
                 AlignItems="Start"
                 BindableLayout.ItemTemplateSelector="{StaticResource CardTemplates}"
+                BindableLayout.EmptyView="Карточек пока нет"
                 BindableLayout.ItemsSource="{Binding Cards}"
                 Direction="Row"
                 JustifyContent="Center"

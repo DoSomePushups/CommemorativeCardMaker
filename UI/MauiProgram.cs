@@ -26,6 +26,9 @@ public static class MauiProgram
 #endif
         var app = builder.Build();
         var initializer = app.Services.GetRequiredService<LibraryInitializer>();
+        Task.Run(() => PhotoFile.EnsureSeededAsync("example.jpg"))
+            .GetAwaiter()
+            .GetResult();
         Task.Run(() => initializer.EnsureInitializedAsync())
             .GetAwaiter()
             .GetResult();
@@ -54,8 +57,11 @@ public static class MauiProgram
     private static void AddServicesUI(MauiAppBuilder builder)
         => builder.Services
         .AddSingleton<IDialogService, DialogService>()
+        .AddSingleton<IImagePicker, ImagePicker>()
         .AddTransient<DecksViewModel>()
         .AddTransient<DeckViewModel>()
+        .AddTransient<CardEditViewModel>()
         .AddTransient<MainPage>()
-        .AddTransient<DeckPage>();
+        .AddTransient<DeckPage>()
+        .AddTransient<CardEditPage>();
 }

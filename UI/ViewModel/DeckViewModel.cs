@@ -54,11 +54,19 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         if (name is null)
             return;
 
-        var card = await cards.CreateAsync(name, GetDeckId());
+        var kind = await dialogs.PromptCardKindAsync();
+        if (kind is null)
+            return;
+
+        var card = await cards.CreateAsync(name, kind.Value, GetDeckId());
 
         Cards.Add(CardViewModelFactory.Create(card));
         Caption = DeckCaption.Build(Cards.Count, _isMain);
     }
+
+    [RelayCommand]
+    private async Task OpenCardAsync(CardId cardId)
+        => await Shell.Current.GoToAsync($"{nameof(CardEditPage)}?cardId={cardId.Value}");
 
     private DeckId GetDeckId()
         => _deckId ?? throw new InvalidOperationException("deckId wasn't applied before loading");

@@ -11,10 +11,12 @@ internal sealed class CompletionCardMapper : ICardKindMapper
         card.Id.Value,
         CardKind.Completion.ToString(),
         card.Name,
-        [.. card.Attributes.Values.Select(AttributeMapper.ConvertToDto)]);
+        [.. card.Attributes.Values.Select(AttributeMapper.ConvertToDto)],
+        card.CreatedAt);
 
     public ICard ConvertToDomain(CardDto dto) => new CompletionCard(
         dto.Name,
         new CardId(dto.Id),
-        [.. dto.Attributes.Select(AttributeMapper.ConvertToDomain)]);
+        [.. dto.Attributes.Select(AttributeMapper.ConvertToDomain)],
+        dto.CreatedAt);
 }

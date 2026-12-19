@@ -7,23 +7,32 @@ public sealed class CardService(
     IDeckRepository decks,
     ILibrarySaver library)
 {
+    public async Task<ICard> GetAsync(CardId id, CancellationToken ct = default)
+    => await cards.FindByIdAsync(id, ct)
+        ?? throw new InvalidOperationException($"Card with id {id} wasn't found");
+
     public Task<IReadOnlyList<ICard>> GetByIdsAsync(
         IEnumerable<CardId> ids, CancellationToken ct = default)
         => cards.GetByIdsAsync(ids, ct);
 
-    public async Task<CompletionCard> CreateAsync(
+    public async Task<ICard> CreateAsync(
         string name,
+        CardKind kind,
         DeckId? targetDeckId = null,
         CancellationToken ct = default)
     {
-        var card = new CompletionCard(name);
-        await cards.UpsertAsync(card, ct);
+        ICard card = CreateCard(name, kind);
 
         var main = await decks.FindMainAsync(ct)
             ?? throw new InvalidOperationException("Main deck wasn't found");
 
+        var target = targetDeckId is { } targetId && targetId != main.Id
+            ? await decks.FindByIdAsync(targetId, ct)
+                ?? throw new InvalidOperationException($"Deck with id {targetId} wasn't found")
+            : null;
+        await cards.UpsertAsync(card, ct);
         main.AddCard(card.Id);
-        await AddToTargetAsync(card.Id, targetDeckId, main.Id, ct);
+        target?.AddCard(card.Id);
 
         await library.SaveAsync(ct);
         return card;
@@ -46,18 +55,11 @@ public sealed class CardService(
         await library.SaveAsync(ct);
     }
 
-    private async Task AddToTargetAsync(
-        CardId cardId,
-        DeckId? targetDeckId,
-        DeckId mainId,
-        CancellationToken ct)
+#pragma warning disable CS8524
+    private static ICard CreateCard(string name, CardKind kind) => kind switch
     {
-        if (targetDeckId is not { } target || target == mainId)
-            return;
-
-        var deck = await decks.FindByIdAsync(target, ct)
-            ?? throw new InvalidOperationException($"Deck with id {target} wasn't found");
-
-        deck.AddCard(cardId);
-    }
+        CardKind.Completion => new CompletionCard(name),
+        CardKind.Photo => new PhotoCard(name)
+    };
+#pragma warning restore CS8524
 }
