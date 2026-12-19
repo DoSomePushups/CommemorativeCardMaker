@@ -1,5 +1,4 @@
-﻿//using Android;
-using ApplicationLayer;
+﻿using ApplicationLayer;
 using CommunityToolkit.Mvvm.Input;
 using Domain;
 using System.Collections.ObjectModel;
