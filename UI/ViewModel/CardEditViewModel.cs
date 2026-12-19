@@ -30,9 +30,6 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
     private string _review = string.Empty;
 
     [ObservableProperty]
-    private string _coverPath = string.Empty;
-
-    [ObservableProperty]
     private string _photoPath = string.Empty;
 
     [ObservableProperty]
@@ -87,9 +84,6 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
         LoadDate(card);
         LoadImages(card);
     }
-
-    [RelayCommand]
-    private async Task PickCoverAsync() => CoverPath = await PickImageAsync(CoverPath);
 
     [RelayCommand]
     private async Task PickPhotoAsync() => PhotoPath = await PickImageAsync(PhotoPath);

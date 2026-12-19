@@ -114,23 +114,6 @@
                 <DatePicker Date="{Binding CompletedOn}" IsEnabled="{Binding HasCompletedOn}" />
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Cover}" Spacing="8">
-                <Label
-                    FontSize="12"
-                    Text="Обложка"
-                    TextColor="#615A72" />
-                <Image
-                    Aspect="AspectFit"
-                    HeightRequest="160"
-                    Source="{Binding CoverPath}" />
-                <Button
-                    BackgroundColor="#8D65CB"
-                    Command="{Binding PickCoverCommand}"
-                    CornerRadius="10"
-                    Text="Выбрать обложку"
-                    TextColor="White" />
-            </VerticalStackLayout>
-
             <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Photo}" Spacing="8">
                 <Label
                     FontSize="12"
