@@ -11,8 +11,10 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
     private readonly IImagePicker _images;
     private readonly IDialogService _dialogs;
     private ICard? _card;
+    private CardId? _cardId;
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
     private string _name = string.Empty;
 
     [ObservableProperty]
@@ -103,7 +105,7 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
         await Shell.Current.GoToAsync("..");
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanSave))]
     private async Task SaveAsync()
     {
         var card = _card ?? throw new InvalidOperationException("Card wasn't loaded");
@@ -120,7 +122,7 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
         await Shell.Current.GoToAsync("..");
     }
 
-    private CardId? _cardId;
+    private bool CanSave() => !string.IsNullOrWhiteSpace(Name);
 
     private CardId GetCardId()
         => _cardId ?? throw new InvalidOperationException("cardId wasn't applied before loading");
