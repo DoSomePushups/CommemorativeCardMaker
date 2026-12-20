@@ -44,6 +44,6 @@ public static class CardTemplates
     public static IReadOnlyList<CardTemplate> GetForKind(CardKind kind)
         => [.. All.Where(template => template.Kind == kind)];
 
-    public static CardTemplate CreateFull(CardKind kind, IReadOnlySet<AttributeKind> attributes)
-        => new("full", "Все поля", kind, attributes);
+    public static CardTemplate CreateFull(ICard card)
+        => new("full", "Все поля", card.Kind, card.AllowedAttributes);
 }

@@ -23,38 +23,38 @@ public partial class CardEditViewModel(
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-    private string _name = string.Empty;
+    public partial string Name { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private string _author = string.Empty;
+    public partial string Author { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private int _rating;
+    public partial int Rating { get; set; }
 
     [ObservableProperty]
-    private WorkCategory _category;
+    public partial WorkCategory Category { get; set; }
 
     [ObservableProperty]
-    private string _review = string.Empty;
+    public partial string Review { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private string _photoPath = string.Empty;
+    public partial string PhotoPath { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private DateTime _completedOn = DateTime.Today;
+    public partial DateTime CompletedOn { get; set; } = DateTime.Today;
 
     [ObservableProperty]
-    private bool _hasCompletedOn;
+    public partial bool HasCompletedOn { get; set; }
 
     [ObservableProperty]
-    private IReadOnlyList<CardTemplate> _templates = [];
+    public partial IReadOnlyList<CardTemplate> Templates { get; set; } = [];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TemplateTitle))]
-    private CardTemplate? _selectedTemplate;
+    public partial CardTemplate? SelectedTemplate { get; set; }
 
     [ObservableProperty]
-    private IReadOnlySet<AttributeKind> _visibleAttributes = new HashSet<AttributeKind>();
+    public partial IReadOnlySet<AttributeKind> VisibleAttributes { get; set; } = new HashSet<AttributeKind>();
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
@@ -88,7 +88,7 @@ public partial class CardEditViewModel(
             : WorkCategory.Other;
         Templates =
             [
-            CardTemplates.CreateFull(card.Kind, card.AllowedAttributes),
+            CardTemplates.CreateFull(card),
             .. CardTemplates.GetForKind(card.Kind)
             ];
         SelectedTemplate = Templates[0];
