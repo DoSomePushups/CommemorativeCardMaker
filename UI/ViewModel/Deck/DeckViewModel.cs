@@ -30,11 +30,10 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     [ObservableProperty]
     public partial int MinRating { get; set; }
 
-    public IReadOnlyList<string> KindOptions { get; } =
-        ["Все виды", .. Enum.GetValues<CardKind>().Select(CardKindNames.GetName)];
+    public IReadOnlyList<string> KindOptions { get; }
+        = ["Все виды", .. Enum.GetValues<CardKind>().Select(CardKindNames.GetName)];
 
-    public IReadOnlyList<string> CategoryOptions { get; } =
-        ["Все категории", .. Enum.GetValues<WorkCategory>().Select(WorkCategoryNames.GetName)];
+    public IReadOnlyList<string> CategoryOptions => CategoryFilter.Options;
 
     partial void OnSearchTextChanged(string value) => _ = LoadAsync();
 
