@@ -5,50 +5,56 @@ using Domain;
 
 namespace UI;
 
-public partial class CardEditViewModel : ObservableObject, IQueryAttributable
+public partial class CardEditViewModel(
+    CardService cards,
+    IImagePicker images,
+    IDialogService dialogs)
+    : ObservableObject, IQueryAttributable
 {
-    private readonly CardService _cards;
-    private readonly IImagePicker _images;
-    private readonly IDialogService _dialogs;
+    public string TemplateTitle => SelectedTemplate?.Title ?? "Все поля";
+
+    public IReadOnlyList<WorkCategory> Categories { get; } = Enum.GetValues<WorkCategory>();
+
+    private readonly CardService _cards = cards;
+    private readonly IImagePicker _images = images;
+    private readonly IDialogService _dialogs = dialogs;
     private ICard? _card;
     private CardId? _cardId;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
-    private string _name = string.Empty;
+    public partial string Name { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private string _author = string.Empty;
+    public partial string Author { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private int _rating;
+    public partial int Rating { get; set; }
 
     [ObservableProperty]
-    private WorkCategory _category;
+    public partial WorkCategory Category { get; set; }
 
     [ObservableProperty]
-    private string _review = string.Empty;
+    public partial string Review { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private string _photoPath = string.Empty;
+    public partial string PhotoPath { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private DateTime _completedOn = DateTime.Today;
+    public partial DateTime CompletedOn { get; set; } = DateTime.Today;
 
     [ObservableProperty]
-    private bool _hasCompletedOn;
+    public partial bool HasCompletedOn { get; set; }
 
     [ObservableProperty]
-    private IReadOnlySet<AttributeKind> _allowedAttributes = new HashSet<AttributeKind>();
+    public partial IReadOnlyList<CardTemplate> Templates { get; set; } = [];
 
-    public IReadOnlyList<WorkCategory> Categories { get; } = Enum.GetValues<WorkCategory>();
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TemplateTitle))]
+    public partial CardTemplate? SelectedTemplate { get; set; }
 
-    public CardEditViewModel(CardService cards, IImagePicker images, IDialogService dialogs)
-    {
-        _cards = cards;
-        _images = images;
-        _dialogs = dialogs;
-    }
+    [ObservableProperty]
+    public partial IReadOnlySet<AttributeKind> VisibleAttributes { get; set; } = new HashSet<AttributeKind>();
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
@@ -65,7 +71,7 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
         var card = await _cards.GetAsync(GetCardId());
 
         _card = card;
-        AllowedAttributes = card.AllowedAttributes;
+        VisibleAttributes = card.AllowedAttributes;
         Name = card.Name;
 
         Author = card.Attributes.GetValueOrDefault(AttributeKind.Author) is AuthorAttribute author
@@ -80,9 +86,26 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
         Category = card.Attributes.GetValueOrDefault(AttributeKind.Category) is CategoryAttribute category
             ? category.Value
             : WorkCategory.Other;
+        Templates =
+            [
+            CardTemplates.CreateFull(card),
+            .. CardTemplates.GetForKind(card.Kind)
+            ];
+        SelectedTemplate = Templates[0];
 
         LoadDate(card);
         LoadImages(card);
+    }
+
+    partial void OnSelectedTemplateChanged(CardTemplate? value) => UpdateVisibleAttributes();
+
+    [RelayCommand]
+    private async Task PickTemplateAsync()
+    {
+        var template = await _dialogs.PromptTemplateAsync(Templates);
+
+        if (template is not null)
+            SelectedTemplate = template;
     }
 
     [RelayCommand]
@@ -116,6 +139,15 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
         await Shell.Current.GoToAsync("..");
     }
 
+    private void UpdateVisibleAttributes()
+    {
+        if (_card is null || SelectedTemplate is null)
+            return;
+
+        VisibleAttributes = new HashSet<AttributeKind>(
+            _card.AllowedAttributes.Intersect(SelectedTemplate.Attributes));
+    }
+
     private bool CanSave() => !string.IsNullOrWhiteSpace(Name);
 
     private CardId GetCardId()
@@ -130,10 +162,7 @@ public partial class CardEditViewModel : ObservableObject, IQueryAttributable
         CompletedOn = (date?.Value ?? card.CreatedAt).ToDateTime(TimeOnly.MinValue);
     }
 
-    private void LoadImages(ICard card)
-    {
-        PhotoPath = GetImagePath(card, AttributeKind.Photo);
-    }
+    private void LoadImages(ICard card) => PhotoPath = GetImagePath(card, AttributeKind.Photo);
 
     private async Task<string> PickImageAsync(string current)
     {
