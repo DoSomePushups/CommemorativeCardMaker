@@ -59,6 +59,13 @@ public partial class CardEditViewModel(
     [ObservableProperty]
     public partial IReadOnlySet<AttributeKind> VisibleAttributes { get; set; } = new HashSet<AttributeKind>();
 
+    [ObservableProperty]
+    public partial IReadOnlyList<string> AuthorSuggestions { get; set; } = [];
+
+    private IReadOnlyList<string> _knownAuthors = [];
+
+    partial void OnAuthorChanged(string value) => UpdateAuthorSuggestions();
+
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         if (query.TryGetValue("cardId", out var value)
@@ -98,9 +105,24 @@ public partial class CardEditViewModel(
 
         LoadDate(card);
         LoadImages(card);
+
+        _knownAuthors = await _cards.GetKnownValuesAsync(AttributeKind.Author);
+        UpdateAuthorSuggestions();
     }
 
     partial void OnSelectedTemplateChanged(CardTemplate? value) => UpdateVisibleAttributes();
+
+    private void UpdateAuthorSuggestions()
+    {
+        AuthorSuggestions = string.IsNullOrWhiteSpace(Author)
+            ? []
+            : [.. _knownAuthors
+            .Where(name => name != Author && name.Contains(Author, StringComparison.OrdinalIgnoreCase))
+            .Take(5)];
+    }
+
+    [RelayCommand]
+    private void ApplyAuthorSuggestion(string name) => Author = name;
 
     [RelayCommand]
     private async Task PickCategoryAsync()
