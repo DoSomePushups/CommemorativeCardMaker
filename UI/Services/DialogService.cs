@@ -45,6 +45,9 @@ public sealed class DialogService : IDialogService
             "Удалить",
             "Отмена");
 
+    public Task<int> PromptOptionAsync(string title, IReadOnlyList<string> options)
+        => ChooseIndexAsync(title, [.. options]);
+
     private static async Task<string?> PromptAsync(string title, string message)
     {
         var name = await Shell.Current.DisplayPromptAsync(title, message, "Создать", "Отмена");
