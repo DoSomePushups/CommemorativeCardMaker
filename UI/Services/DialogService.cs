@@ -33,6 +33,14 @@ public sealed class DialogService : IDialogService
         return index < 0 ? null : styles[index];
     }
 
+    public async Task<CardTemplate?> PromptTemplateAsync(IReadOnlyList<CardTemplate> templates)
+    {
+        var titles = templates.Select(template => template.Title).ToArray();
+        var chosen = await Shell.Current.DisplayActionSheetAsync("Шаблон заполнения", "Отмена", null, titles);
+        var index = Array.IndexOf(titles, chosen);
+        return index < 0 ? null : templates[index];
+    }
+
     private static async Task<string?> PromptAsync(string title, string message)
     {
         var name = await Shell.Current.DisplayPromptAsync(title, message, "Создать", "Отмена");
