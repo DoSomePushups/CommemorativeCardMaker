@@ -36,13 +36,16 @@
                         StrokeThickness="0">
 
                         <Grid>
-                            <Image Aspect="AspectFill" IsVisible="{Binding HasPhoto}" Source="{Binding PhotoSource}" />
+                            <Image
+                                Aspect="AspectFill"
+                                IsVisible="{Binding HasPhoto}"
+                                Source="{Binding PhotoSource}" />
 
                             <Border
-                                IsVisible="{Binding ShowPlaceholder}"
                                 BackgroundColor="#9782B0"
                                 HeightRequest="82"
                                 HorizontalOptions="Center"
+                                IsVisible="{Binding ShowPlaceholder}"
                                 StrokeThickness="0"
                                 VerticalOptions="Center"
                                 WidthRequest="54">
@@ -196,12 +199,68 @@
 
             </Grid>
 
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Border
+                    Grid.Column="0"
+                    Padding="12,0"
+                    BackgroundColor="White"
+                    HeightRequest="44"
+                    Stroke="#E8E3F3"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1">
+                    <Entry
+                        BackgroundColor="Transparent"
+                        FontSize="14"
+                        Placeholder="Найти карточку"
+                        ReturnType="Search"
+                        Text="{Binding SearchText}" />
+                </Border>
+                <ImageButton
+                    Grid.Column="1"
+                    Padding="12"
+                    BackgroundColor="#EFE7FD"
+                    Command="{Binding ToggleFilterCommand}"
+                    CornerRadius="12"
+                    HeightRequest="44"
+                    Source="filter.png"
+                    WidthRequest="44" />
+            </Grid>
+
+            <VerticalStackLayout IsVisible="{Binding IsFilterVisible}" Spacing="12">
+                <Picker ItemsSource="{Binding KindOptions}" SelectedIndex="{Binding KindFilterIndex}" />
+                <Picker ItemsSource="{Binding CategoryOptions}" SelectedIndex="{Binding CategoryFilterIndex}" />
+                <Label
+                    FontSize="12"
+                    Text="{Binding MinRating, StringFormat='Оценка не ниже: {0} (0 — не важно)'}"
+                    TextColor="#615A72" />
+                <Slider
+                    Maximum="10"
+                    Minimum="0"
+                    Value="{Binding MinRating}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button
+                        Grid.Column="0"
+                        BackgroundColor="#8D65CB"
+                        Command="{Binding ApplyFilterCommand}"
+                        CornerRadius="10"
+                        Text="Применить"
+                        TextColor="White" />
+                    <Button
+                        Grid.Column="1"
+                        BackgroundColor="#EFE7FD"
+                        Command="{Binding ResetFilterCommand}"
+                        CornerRadius="10"
+                        Text="Сбросить"
+                        TextColor="#615A72" />
+                </Grid>
+            </VerticalStackLayout>
+
             <FlexLayout
                 Margin="0,12,0,0"
                 AlignContent="SpaceEvenly"
                 AlignItems="Start"
-                BindableLayout.ItemTemplateSelector="{StaticResource CardTemplates}"
                 BindableLayout.EmptyView="Карточек пока нет"
+                BindableLayout.ItemTemplateSelector="{StaticResource CardTemplates}"
                 BindableLayout.ItemsSource="{Binding Cards}"
                 Direction="Row"
                 JustifyContent="Center"

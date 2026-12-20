@@ -10,10 +10,33 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     : ObservableObject, IQueryAttributable
 {
     [ObservableProperty]
-    private string _name = string.Empty;
+    public partial string Name { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private string _caption = string.Empty;
+    public partial string Caption { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string SearchText { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial bool IsFilterVisible { get; set; }
+
+    [ObservableProperty]
+    public partial int KindFilterIndex { get; set; }
+
+    [ObservableProperty]
+    public partial int CategoryFilterIndex { get; set; }
+
+    [ObservableProperty]
+    public partial int MinRating { get; set; }
+
+    public IReadOnlyList<string> KindOptions { get; } =
+        ["Все виды", .. Enum.GetValues<CardKind>().Select(CardKindNames.GetName)];
+
+    public IReadOnlyList<string> CategoryOptions { get; } =
+        ["Все категории", .. Enum.GetValues<WorkCategory>().Select(WorkCategoryNames.GetName)];
+
+    partial void OnSearchTextChanged(string value) => _ = LoadAsync();
 
     public ObservableCollection<CardViewModel> Cards { get; } = [];
 
@@ -34,7 +57,7 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     public async Task LoadAsync()
     {
         var deck = await decks.GetAsync(GetDeckId());
-        var deckCards = await cards.GetByIdsAsync(deck.Cards);
+        var deckCards = await cards.SearchAsync(BuildFilter(), deck.Cards);
 
         _isMain = deck.IsMain;
         Cards.Clear();
@@ -43,7 +66,7 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
             Cards.Add(CardViewModelFactory.Create(card));
 
         Name = deck.Name;
-        Caption = DeckCaption.Build(Cards.Count, _isMain);
+        Caption = DeckCaption.Build(deck.Count, _isMain);
     }
 
     [RelayCommand]
@@ -68,6 +91,31 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     private async Task OpenCardAsync(CardId cardId)
         => await Shell.Current.GoToAsync($"{nameof(CardEditPage)}?cardId={cardId.Value}");
 
+    [RelayCommand]
+    private void ToggleFilter() => IsFilterVisible = !IsFilterVisible;
+
+    [RelayCommand]
+    private async Task ApplyFilterAsync()
+    {
+        IsFilterVisible = false;
+        await LoadAsync();
+    }
+
+    [RelayCommand]
+    private async Task ResetFilterAsync()
+    {
+        KindFilterIndex = 0;
+        CategoryFilterIndex = 0;
+        MinRating = 0;
+        await LoadAsync();
+    }
+
     private DeckId GetDeckId()
         => _deckId ?? throw new InvalidOperationException("deckId wasn't applied before loading");
+
+    private CardFilter BuildFilter() => new(
+        Text: SearchText,
+        Kind: KindFilterIndex == 0 ? null : Enum.GetValues<CardKind>()[KindFilterIndex - 1],
+        Category: CategoryFilterIndex == 0 ? null : Enum.GetValues<WorkCategory>()[CategoryFilterIndex - 1],
+        MinRating: MinRating == 0 ? null : MinRating);
 }
