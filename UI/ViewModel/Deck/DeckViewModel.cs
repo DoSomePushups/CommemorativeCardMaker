@@ -109,6 +109,10 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         await LoadAsync();
     }
 
+    [RelayCommand]
+    private async Task OpenVisualizationAsync()
+        => await Shell.Current.GoToAsync($"{nameof(VisualizationPage)}?deckId={GetDeckId().Value}");
+
     private DeckId GetDeckId()
         => _deckId ?? throw new InvalidOperationException("deckId wasn't applied before loading");
 
