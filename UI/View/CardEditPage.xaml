@@ -29,6 +29,13 @@
                 FontSize="28"
                 Text="Карточка"
                 TextColor="#1E1B2E" />
+            <Button
+                BackgroundColor="#EFE7FD"
+                Command="{Binding PickTemplateCommand}"
+                CornerRadius="10"
+                HeightRequest="40"
+                Text="{Binding TemplateTitle, StringFormat='Шаблон: {0}'}"
+                TextColor="#615A72" />
 
             <VerticalStackLayout Spacing="4">
                 <Label
@@ -48,7 +55,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Author}" Spacing="4">
+            <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Author}" Spacing="4">
                 <Label
                     FontSize="12"
                     Text="Автор"
@@ -66,7 +73,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Review}" Spacing="4">
+            <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Review}" Spacing="4">
                 <Label
                     FontSize="12"
                     Text="Отзыв"
@@ -86,7 +93,7 @@
                 </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Rating}" Spacing="4">
+            <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Rating}" Spacing="4">
                 <Label
                     FontSize="12"
                     Text="{Binding Rating, StringFormat='Оценка: {0} (0 — не задана)'}"
@@ -97,7 +104,7 @@
                     Value="{Binding Rating}" />
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Category}" Spacing="4">
+            <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Category}" Spacing="4">
                 <Label
                     FontSize="12"
                     Text="Категория"
@@ -105,7 +112,7 @@
                 <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" />
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=CompletionDate}" Spacing="4">
+            <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=CompletionDate}" Spacing="4">
                 <CheckBox IsChecked="{Binding HasCompletedOn}" />
                 <Label
                     FontSize="12"
@@ -114,7 +121,7 @@
                 <DatePicker Date="{Binding CompletedOn}" IsEnabled="{Binding HasCompletedOn}" />
             </VerticalStackLayout>
 
-            <VerticalStackLayout IsVisible="{Binding AllowedAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Photo}" Spacing="8">
+            <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Photo}" Spacing="8">
                 <Label
                     FontSize="12"
                     Text="Фото"

@@ -11,7 +11,8 @@ public static class CardTemplates
             new HashSet<AttributeKind>
             {
                 AttributeKind.Rating,
-                AttributeKind.Category
+                AttributeKind.Category,
+                AttributeKind.Photo
             }),
 
         new("completion-book", "Книга", CardKind.Completion,
