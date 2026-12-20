@@ -32,7 +32,10 @@ public partial class CardEditViewModel(
     public partial int Rating { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CategoryTitle))]
     public partial WorkCategory Category { get; set; }
+
+    public string CategoryTitle => WorkCategoryNames.GetName(Category);
 
     [ObservableProperty]
     public partial string Review { get; set; } = string.Empty;
@@ -98,6 +101,15 @@ public partial class CardEditViewModel(
     }
 
     partial void OnSelectedTemplateChanged(CardTemplate? value) => UpdateVisibleAttributes();
+
+    [RelayCommand]
+    private async Task PickCategoryAsync()
+    {
+        var category = await _dialogs.PromptCategoryAsync();
+
+        if (category is not null)
+            Category = category.Value;
+    }
 
     [RelayCommand]
     private async Task PickTemplateAsync()

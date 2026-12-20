@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Domain;
 
-namespace ApplicationLayer.Filter
+namespace ApplicationLayer;
+
+public sealed record CardFilter(
+    string? Text = null,
+    CardKind? Kind = null,
+    WorkCategory? Category = null,
+    int? MinRating = null)
 {
-    internal class CardFilter
-    {
-    }
+    public static CardFilter Empty { get; } = new();
 }

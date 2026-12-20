@@ -109,7 +109,13 @@
                     FontSize="12"
                     Text="Категория"
                     TextColor="#615A72" />
-                <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" />
+                <Button
+                    BackgroundColor="#EFE7FD"
+                    Command="{Binding PickCategoryCommand}"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    Text="{Binding CategoryTitle}"
+                    TextColor="#615A72" />
             </VerticalStackLayout>
 
             <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=CompletionDate}" Spacing="4">
