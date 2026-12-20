@@ -9,7 +9,7 @@ public sealed class LibraryInitializer(
 {
     public async Task EnsureInitializedAsync(CancellationToken ct = default)
     {
-        var existing = await decks.GetAllAsync(ct);
+        var existing = await decks.GetAllDecksAsync(ct);
 
         if (existing.Count > 0)
             return;

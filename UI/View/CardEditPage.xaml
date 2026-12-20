@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:UI"
+    x:Name="cardEditPage"
     Title="Карточка"
     x:DataType="local:CardEditViewModel"
     BackgroundColor="#F7F5FC">
@@ -71,6 +72,29 @@
                         FontSize="14"
                         Text="{Binding Author}" />
                 </Border>
+                <FlexLayout
+                    BindableLayout.ItemsSource="{Binding AuthorSuggestions}"
+                    Direction="Row"
+                    Wrap="Wrap">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border
+                                Margin="0,0,8,8"
+                                Padding="10,6"
+                                BackgroundColor="#EFE7FD"
+                                StrokeShape="RoundRectangle 8"
+                                StrokeThickness="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding BindingContext.ApplyAuthorSuggestionCommand, Source={x:Reference cardEditPage}}" CommandParameter="{Binding}" />
+                                </Border.GestureRecognizers>
+                                <Label
+                                    FontSize="12"
+                                    Text="{Binding}"
+                                    TextColor="#615A72" />
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
             </VerticalStackLayout>
 
             <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=Review}" Spacing="4">
@@ -109,7 +133,13 @@
                     FontSize="12"
                     Text="Категория"
                     TextColor="#615A72" />
-                <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" />
+                <Button
+                    BackgroundColor="#EFE7FD"
+                    Command="{Binding PickCategoryCommand}"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    Text="{Binding CategoryTitle}"
+                    TextColor="#615A72" />
             </VerticalStackLayout>
 
             <VerticalStackLayout IsVisible="{Binding VisibleAttributes, Converter={StaticResource KindAllowed}, ConverterParameter=CompletionDate}" Spacing="4">

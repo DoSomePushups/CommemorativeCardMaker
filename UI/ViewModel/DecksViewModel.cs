@@ -1,4 +1,5 @@
 ﻿using ApplicationLayer;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Domain;
 using System.Collections.ObjectModel;
@@ -6,14 +7,21 @@ using System.Collections.ObjectModel;
 namespace UI;
 
 public partial class DecksViewModel(DeckService decks, CardService cards, IDialogService dialogs)
+    : ObservableObject
 {
     public ObservableCollection<DeckItemViewModel> Decks { get; } = [];
+
+    [ObservableProperty]
+    public partial string SearchText { get; set; } = string.Empty;
+
+    partial void OnSearchTextChanged(string value) => _ = LoadAsync();
 
     public async Task LoadAsync()
     {
         var all = await decks.GetAllAsync();
 
         SyncDecks([.. all
+            .Where(deck => deck.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase))
             .OrderByDescending(deck => deck.Count)
             .ThenBy(deck => deck.Name)
             .Select(CreateItem)]);

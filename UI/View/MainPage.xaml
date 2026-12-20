@@ -81,6 +81,7 @@
                                 FontSize="14"
                                 Placeholder="Найти колоду"
                                 ReturnType="Search"
+                                Text="{Binding SearchText}"
                                 VerticalOptions="Center" />
                         </Grid>
                     </Border>
