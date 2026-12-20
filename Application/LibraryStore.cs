@@ -9,7 +9,13 @@ public sealed class LibraryStore(JsonLibraryStorage storage)
     private readonly SemaphoreSlim _lock = new(1, 1);
     private Model? _model;
 
-    public async Task<IReadOnlyList<Deck>> GetAllAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<ICard>> GetAllCardsAsync(CancellationToken ct)
+    {
+        var model = await GetModelAsync(ct);
+        return [.. model.Cards.Values];
+    }
+
+    public async Task<IReadOnlyList<Deck>> GetAllDecksAsync(CancellationToken ct = default)
     {
         var model = await GetModelAsync(ct);
         return [.. model.Decks.Values];

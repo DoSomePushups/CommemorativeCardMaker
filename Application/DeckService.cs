@@ -5,7 +5,7 @@ namespace ApplicationLayer;
 public sealed class DeckService(IDeckRepository decks, ILibrarySaver library)
 {
     public Task<IReadOnlyList<Deck>> GetAllAsync(CancellationToken ct = default)
-        => decks.GetAllAsync(ct);
+        => decks.GetAllDecksAsync(ct);
 
     public async Task<Deck> GetAsync(DeckId id, CancellationToken ct = default)
         => await decks.FindByIdAsync(id, ct)
