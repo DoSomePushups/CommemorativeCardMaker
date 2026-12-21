@@ -21,11 +21,9 @@ public sealed class CardService(
         DeckId? targetDeckId = null,
         CancellationToken ct = default)
     {
-        ICard card = CreateCard(name, kind);
-
+        var card = CardMapper.Create(name, kind);
         var main = await decks.FindMainAsync(ct)
             ?? throw new InvalidOperationException("Main deck wasn't found");
-
         var target = targetDeckId is { } targetId && targetId != main.Id
             ? await decks.FindByIdAsync(targetId, ct)
                 ?? throw new InvalidOperationException($"Deck with id {targetId} wasn't found")
@@ -33,7 +31,6 @@ public sealed class CardService(
         await cards.UpsertAsync(card, ct);
         main.AddCard(card.Id);
         target?.AddCard(card.Id);
-
         await library.SaveAsync(ct);
         return card;
     }
@@ -84,10 +81,4 @@ public sealed class CardService(
             .OrderBy(value => value)
         ];
     }
-
-    private static ICard CreateCard(string name, CardKind kind) => kind switch
-    {
-        CardKind.Completion => new CompletionCard(name),
-        CardKind.Photo => new PhotoCard(name)
-    };
 }
