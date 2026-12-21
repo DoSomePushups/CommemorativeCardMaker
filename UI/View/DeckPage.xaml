@@ -167,7 +167,7 @@
             </Label>
 
             <!--  Заголовок и кнопка  -->
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+            <Grid ColumnDefinitions="*,Auto, Auto" ColumnSpacing="16">
 
                 <VerticalStackLayout Grid.Column="0" Spacing="4">
 
@@ -194,6 +194,19 @@
                     FontSize="12"
                     HeightRequest="40"
                     Text="+ Добавить карточку"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+
+                <Button
+                    Grid.Column="2"
+                    Padding="18,0"
+                    BackgroundColor="#8D65CB"
+                    Command="{Binding OpenVisualizationCommand}"
+                    CornerRadius="10"
+                    FontAttributes="Bold"
+                    FontSize="12"
+                    HeightRequest="40"
+                    Text="Визуализация"
                     TextColor="White"
                     VerticalOptions="Center" />
 

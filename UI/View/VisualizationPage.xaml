@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="UI.VisualizationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:UI"
+    Title="Визуализация"
+    x:DataType="local:VisualizationViewModel"
+    BackgroundColor="#F7F5FC">
+
+    <ContentPage.Resources>
+
+        <DataTemplate x:Key="CompactCardTemplate" x:DataType="local:CardViewModel">
+            <Border
+                Margin="0,0,10,10"
+                Padding="6"
+                BackgroundColor="White"
+                HeightRequest="150"
+                Stroke="#EEE9F4"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="1"
+                WidthRequest="110">
+                <VerticalStackLayout Spacing="4">
+                    <Border
+                        BackgroundColor="#EFE7FD"
+                        HeightRequest="90"
+                        StrokeShape="RoundRectangle 6"
+                        StrokeThickness="0">
+                        <Image
+                            Aspect="AspectFit"
+                            IsVisible="{Binding HasThumbnail}"
+                            Source="{Binding ThumbnailSource}" />
+                    </Border>
+                    <Label
+                        FontSize="10"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="2"
+                        Text="{Binding Name}"
+                        TextColor="#1E1B2E" />
+                </VerticalStackLayout>
+            </Border>
+        </DataTemplate>
+
+        <DataTemplate x:Key="TierGroupTemplate" x:DataType="local:CardGroupViewModel">
+            <Grid ColumnDefinitions="60,*" ColumnSpacing="12">
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="#8D65CB"
+                    HeightRequest="60"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="0"
+                    VerticalOptions="Start">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="26"
+                        HorizontalTextAlignment="Center"
+                        Text="{Binding Title}"
+                        TextColor="White"
+                        VerticalTextAlignment="Center" />
+                </Border>
+                <FlexLayout
+                    Grid.Column="1"
+                    BindableLayout.ItemTemplate="{StaticResource CompactCardTemplate}"
+                    BindableLayout.ItemsSource="{Binding Cards}"
+                    Direction="Row"
+                    Wrap="Wrap" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="TimelineGroupTemplate" x:DataType="local:CardGroupViewModel">
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="22"
+                    Text="{Binding Title}"
+                    TextColor="#7651C2" />
+                <BoxView HeightRequest="2" Color="#E8E3F3" />
+                <FlexLayout
+                    BindableLayout.ItemTemplate="{StaticResource CompactCardTemplate}"
+                    BindableLayout.ItemsSource="{Binding Cards}"
+                    Direction="Row"
+                    Wrap="Wrap" />
+            </VerticalStackLayout>
+        </DataTemplate>
+
+        <local:GroupTemplateSelector
+            x:Key="GroupTemplates"
+            TierTemplate="{StaticResource TierGroupTemplate}"
+            TimelineTemplate="{StaticResource TimelineGroupTemplate}" />
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="48,32" Spacing="16">
+
+            <Label
+                FontSize="13"
+                Text="← Назад"
+                TextColor="#8D65CB">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label
+                FontAttributes="Bold"
+                FontSize="30"
+                Text="{Binding DeckName}"
+                TextColor="#1E1B2E" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button
+                    Grid.Column="0"
+                    BackgroundColor="#EFE7FD"
+                    Command="{Binding PickVisualizationCommand}"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    Text="{Binding VisualizationTitle}"
+                    TextColor="#615A72" />
+                <Button
+                    Grid.Column="1"
+                    BackgroundColor="#EFE7FD"
+                    Command="{Binding PickCategoryCommand}"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    Text="{Binding CategoryTitle}"
+                    TextColor="#615A72" />
+            </Grid>
+
+            <Label
+                FontSize="14"
+                IsVisible="{Binding IsEmpty}"
+                Text="{Binding EmptyMessage}"
+                TextColor="#8B8698" />
+
+            <VerticalStackLayout
+                BindableLayout.ItemTemplateSelector="{StaticResource GroupTemplates}"
+                BindableLayout.ItemsSource="{Binding Groups}"
+                IsVisible="{Binding HasGroups}"
+                Spacing="20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

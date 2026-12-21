@@ -10,4 +10,10 @@ public abstract class CardViewModel(ICard card)
     public CardKind Kind => card.Kind;
     public int Width => card.Format.Width;
     public int Height => card.Format.Height;
+
+    public string ThumbnailSource
+        => PhotoFile.GetPath((card.Attributes.GetValueOrDefault(AttributeKind.Photo) as PhotoAttribute)?.Value);
+
+    public bool HasThumbnail
+        => PhotoFile.Exists((card.Attributes.GetValueOrDefault(AttributeKind.Photo) as PhotoAttribute)?.Value);
 }

@@ -30,11 +30,10 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     [ObservableProperty]
     public partial int MinRating { get; set; }
 
-    public IReadOnlyList<string> KindOptions { get; } =
-        ["Все виды", .. Enum.GetValues<CardKind>().Select(CardKindNames.GetName)];
+    public IReadOnlyList<string> KindOptions { get; }
+        = ["Все виды", .. Enum.GetValues<CardKind>().Select(CardKindNames.GetName)];
 
-    public IReadOnlyList<string> CategoryOptions { get; } =
-        ["Все категории", .. Enum.GetValues<WorkCategory>().Select(WorkCategoryNames.GetName)];
+    public IReadOnlyList<string> CategoryOptions => CategoryFilter.Options;
 
     partial void OnSearchTextChanged(string value) => _ = LoadAsync();
 
@@ -109,6 +108,10 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         MinRating = 0;
         await LoadAsync();
     }
+
+    [RelayCommand]
+    private async Task OpenVisualizationAsync()
+        => await Shell.Current.GoToAsync($"{nameof(VisualizationPage)}?deckId={GetDeckId().Value}");
 
     private DeckId GetDeckId()
         => _deckId ?? throw new InvalidOperationException("deckId wasn't applied before loading");

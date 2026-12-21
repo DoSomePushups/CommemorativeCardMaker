@@ -15,7 +15,6 @@ public static class DeckCaption
             return "карточка";
         else if (2 <= lastDigit && lastDigit <= 4 && !(12 <= lastTwoDigits && lastTwoDigits <= 14))
             return "карточки";
-        else
-            return "карточек";
+        return "карточек";
     }
 }

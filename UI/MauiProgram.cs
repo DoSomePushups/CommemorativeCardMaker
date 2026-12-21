@@ -52,7 +52,8 @@ public static class MauiProgram
         .AddSingleton<LibraryStore>()
         .AddSingleton<DeckService>()
         .AddSingleton<CardService>()
-        .AddSingleton<LibraryInitializer>();
+        .AddSingleton<LibraryInitializer>()
+        .AddSingleton<VisualizationService>();
 
     private static void AddServicesUI(MauiAppBuilder builder)
         => builder.Services
@@ -63,5 +64,7 @@ public static class MauiProgram
         .AddTransient<CardEditViewModel>()
         .AddTransient<MainPage>()
         .AddTransient<DeckPage>()
-        .AddTransient<CardEditPage>();
+        .AddTransient<CardEditPage>()
+        .AddTransient<VisualizationViewModel>()
+        .AddTransient<VisualizationPage>();
 }
