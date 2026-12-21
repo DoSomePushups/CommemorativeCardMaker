@@ -18,7 +18,7 @@ public partial class VisualizationViewModel(
     public partial string VisualizationTitle { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string CategoryTitle { get; set; } = CategoryFilter.Options[0];
+    public partial string CategoryTitle { get; set; } = Filters.Categories.Options[0];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasGroups))]
@@ -47,7 +47,7 @@ public partial class VisualizationViewModel(
     public async Task LoadAsync()
     {
         var deck = await decks.GetAsync(GetDeckId());
-        var filter = new CardFilter(Category: CategoryFilter.GetCategory(_categoryIndex));
+        var filter = new CardFilter(Category: EnumFilter<WorkCategory>.GetValue(_categoryIndex));
         var groups = await visualizations.GroupAsync(deck.Id, _strategy.Kind, filter);
 
         Groups.Clear();
@@ -81,13 +81,13 @@ public partial class VisualizationViewModel(
     [RelayCommand]
     private async Task PickCategoryAsync()
     {
-        var index = await dialogs.PromptOptionAsync("Категория", CategoryFilter.Options);
+        var index = await dialogs.PromptOptionAsync("Категория", Filters.Categories.Options);
 
         if (index < 0)
             return;
 
         _categoryIndex = index;
-        CategoryTitle = CategoryFilter.Options[index];
+        CategoryTitle = Filters.Categories.Options[index];
         await LoadAsync();
     }
 
