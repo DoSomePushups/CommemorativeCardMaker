@@ -85,11 +85,9 @@ public sealed class CardService(
         ];
     }
 
-#pragma warning disable CS8524
     private static ICard CreateCard(string name, CardKind kind) => kind switch
     {
         CardKind.Completion => new CompletionCard(name),
         CardKind.Photo => new PhotoCard(name)
     };
-#pragma warning restore CS8524
 }

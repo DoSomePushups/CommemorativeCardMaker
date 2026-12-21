@@ -13,13 +13,11 @@ internal static class CardMapper
 
     public static ICard ConvertToDomain(CardDto dto) => _mappers[GetKind(dto.Kind)].ConvertToDomain(dto);
 
-#pragma warning disable CS8524
     private static ICardKindMapper CreateMapper(CardKind kind) => kind switch
     {
         CardKind.Completion => new CompletionCardMapper(),
         CardKind.Photo => new PhotoCardMapper()
     };
-#pragma warning restore CS8524
 
     private static CardKind GetKind(string kind) =>
         Enum.TryParse(kind, ignoreCase: true, out CardKind parsed) && Enum.IsDefined(parsed)

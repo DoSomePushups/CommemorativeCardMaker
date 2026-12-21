@@ -22,11 +22,9 @@ public sealed class VisualizationService(DeckService decks, CardService cards)
         return Strategies[kind].Group(selected);
     }
 
-#pragma warning disable CS8524
     private static ICardGroupingStrategy CreateStrategy(VisualizationKind kind) => kind switch
     {
         VisualizationKind.TierList => new TierListStrategy(),
         VisualizationKind.Timeline => new TimelineStrategy()
     };
-#pragma warning restore CS8524
 }

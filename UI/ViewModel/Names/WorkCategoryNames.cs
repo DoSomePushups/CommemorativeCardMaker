@@ -4,7 +4,6 @@ namespace UI;
 
 public static class WorkCategoryNames
 {
-#pragma warning disable CS8524
     public static string GetName(WorkCategory category) => category switch
     {
         WorkCategory.Other => "Другое",
@@ -12,5 +11,4 @@ public static class WorkCategoryNames
         WorkCategory.Game => "Игра",
         WorkCategory.Movie => "Фильм"
     };
-#pragma warning restore CS8524
 }

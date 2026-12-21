@@ -36,7 +36,6 @@ public sealed record class DeckItemViewModel
         HasMultipleCards = cardCount > 2;
     }
 
-#pragma warning disable CS8524
     private static (Color Color, string Icon) GetMatchingColorIcon(DeckStyle style)
         => style switch
         {
@@ -49,5 +48,4 @@ public sealed record class DeckItemViewModel
             DeckStyle.Music => (Color.FromArgb("#A988E0"), "sparkle.png"),
             DeckStyle.Default => (Color.FromArgb("#8D8D8D"), "question.png")
         };
-#pragma warning restore CS8524
 }

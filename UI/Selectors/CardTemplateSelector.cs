@@ -10,13 +10,10 @@ public sealed class CardTemplateSelector : DataTemplateSelector
     protected override DataTemplate OnSelectTemplate(object item, BindableObject container)
     {
         var viewModel = (CardViewModel)item;
-
-#pragma warning disable CS8524
         return viewModel.Kind switch
         {
             CardKind.Completion => CompletionTemplate!,
             CardKind.Photo => PhotoTemplate!
         };
-#pragma warning restore CS8524
     }
 }

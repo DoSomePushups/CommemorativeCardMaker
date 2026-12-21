@@ -10,13 +10,10 @@ public sealed class GroupTemplateSelector : DataTemplateSelector
     protected override DataTemplate OnSelectTemplate(object item, BindableObject container)
     {
         var group = (CardGroupViewModel)item;
-
-#pragma warning disable CS8524
         return group.Kind switch
         {
             VisualizationKind.TierList => TierTemplate!,
             VisualizationKind.Timeline => TimelineTemplate!
         };
-#pragma warning restore CS8524
     }
 }

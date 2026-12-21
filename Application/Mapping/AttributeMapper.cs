@@ -22,7 +22,6 @@ internal static class AttributeMapper
     public static AttributeDto ConvertToDto(CardAttribute attribute)
         => new(attribute.Kind.ToString(), Mappings[attribute.Kind].Write(attribute));
 
-#pragma warning disable CS8524
     private static AttributeMapping CreateMapping(AttributeKind kind) => kind switch
     {
         AttributeKind.Author => GetDefaultMapping<AuthorAttribute, string>(value => new AuthorAttribute(value)),
@@ -32,7 +31,6 @@ internal static class AttributeMapper
         AttributeKind.Review => GetDefaultMapping<ReviewAttribute, string>(value => new ReviewAttribute(value)),
         AttributeKind.CompletionDate => GetDefaultMapping<CompletionDateAttribute, DateOnly>(value => new CompletionDateAttribute(value))
     };
-#pragma warning restore CS8524
 
     private static AttributeMapping GetDefaultMapping<TAttribute, TValue>(Func<TValue, TAttribute> createAttribute)
         where TAttribute : CardAttribute<TValue>

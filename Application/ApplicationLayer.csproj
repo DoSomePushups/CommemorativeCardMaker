@@ -5,6 +5,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<WarningsAsErrors>CS8509</WarningsAsErrors>
+		<NoWarn>CS8524</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
