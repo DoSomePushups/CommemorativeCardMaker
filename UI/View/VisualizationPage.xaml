@@ -28,8 +28,8 @@
                         StrokeThickness="0">
                         <Image
                             Aspect="AspectFit"
-                            IsVisible="{Binding HasThumbnail}"
-                            Source="{Binding ThumbnailSource}" />
+                            IsVisible="{Binding HasPhoto}"
+                            Source="{Binding PhotoSource}" />
                     </Border>
                     <Label
                         FontSize="10"

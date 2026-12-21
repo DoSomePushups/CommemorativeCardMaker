@@ -13,8 +13,6 @@ public partial class CardEditViewModel(
 {
     public string TemplateTitle => SelectedTemplate?.Title ?? "Все поля";
 
-    public IReadOnlyList<WorkCategory> Categories { get; } = Enum.GetValues<WorkCategory>();
-
     private readonly CardService _cards = cards;
     private readonly IImagePicker _images = images;
     private readonly IDialogService _dialogs = dialogs;
