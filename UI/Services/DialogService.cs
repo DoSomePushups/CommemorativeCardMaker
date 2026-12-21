@@ -4,17 +4,6 @@ namespace UI;
 
 public sealed class DialogService : IDialogService
 {
-    private static readonly DeckStyle[] SelectableStyles =
-    [
-        DeckStyle.Default,
-        DeckStyle.Game,
-        DeckStyle.Book,
-        DeckStyle.Movie,
-        DeckStyle.Travel,
-        DeckStyle.Birthday,
-        DeckStyle.Music
-    ];
-
     public Task<string?> PromptDeckNameAsync()
         => PromptAsync("Новая колода", "Название колоды");
 
@@ -28,7 +17,7 @@ public sealed class DialogService : IDialogService
         => PromptValuesAsync("Категория", Enum.GetValues<WorkCategory>(), WorkCategoryNames.GetName);
 
     public Task<DeckStyle?> PromptDeckStyleAsync()
-        => PromptValuesAsync("Стиль колоды", SelectableStyles, DeckStyleNames.GetName);
+        => PromptValuesAsync("Стиль колоды", DeckStyles.Selectable, style => DeckStyles.Get(style).Title);
 
     public async Task<CardTemplate?> PromptTemplateAsync(IReadOnlyList<CardTemplate> templates)
     {
