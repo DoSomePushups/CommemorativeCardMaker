@@ -17,7 +17,7 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
     private readonly SearchDelayer _searchDelayer = new();
 
     partial void OnSearchTextChanged(string value)
-        => _ = ErrorHandling.RunAsync(() => _searchDelayer.RunAsync(LoadAsync));
+        => _ = _searchDelayer.RunAsync(LoadAsync);
 
     public async Task LoadAsync()
     {
@@ -30,11 +30,11 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
             .Select(CreateItem)]);
     }
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task OpenDeckAsync(DeckId deckId)
         => await Shell.Current.GoToAsync($"{nameof(DeckPage)}?deckId={deckId.Value}");
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task CreateDeckAsync()
     {
         var name = await dialogs.PromptDeckNameAsync();
@@ -51,7 +51,7 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
         await LoadAsync();
     }
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task CreateCardAsync()
     {
         var name = await dialogs.PromptCardNameAsync();

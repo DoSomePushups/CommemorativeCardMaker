@@ -11,9 +11,9 @@ public partial class MainPage : ContentPage
         _viewModel = viewModel;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        _ = ErrorHandling.RunAsync(_viewModel.LoadAsync);
+        await _viewModel.LoadAsync();
     }
 }

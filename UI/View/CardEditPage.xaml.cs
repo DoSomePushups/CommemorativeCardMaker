@@ -11,10 +11,10 @@ public partial class CardEditPage : ContentPage
         _viewModel = viewModel;
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        _ = ErrorHandling.RunAsync(_viewModel.LoadAsync);
+        await _viewModel.LoadAsync();
     }
 
     private async void OnBackTapped(object sender, TappedEventArgs e)

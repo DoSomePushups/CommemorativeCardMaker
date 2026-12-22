@@ -37,7 +37,7 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     private readonly SearchDelayer _searchDelayer = new();
 
     partial void OnSearchTextChanged(string value) 
-        => _ = ErrorHandling.RunAsync(() => _searchDelayer.RunAsync(LoadAsync));
+        => _ = _searchDelayer.RunAsync(LoadAsync);
 
     public ObservableCollection<CardViewModel> Cards { get; } = [];
 
@@ -70,7 +70,7 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         Caption = DeckCaption.Build(deck.Count, _isMain);
     }
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task CreateCardAsync()
     {
         var name = await dialogs.PromptCardNameAsync();
@@ -88,21 +88,21 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         Caption = DeckCaption.Build(Cards.Count, _isMain);
     }
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task OpenCardAsync(CardId cardId)
         => await Shell.Current.GoToAsync($"{nameof(CardEditPage)}?cardId={cardId.Value}");
 
     [RelayCommand]
     private void ToggleFilter() => IsFilterVisible = !IsFilterVisible;
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task ApplyFilterAsync()
     {
         IsFilterVisible = false;
         await LoadAsync();
     }
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task ResetFilterAsync()
     {
         KindFilterIndex = 0;
@@ -111,7 +111,7 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
         await LoadAsync();
     }
 
-    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    [RelayCommand]
     private async Task OpenVisualizationAsync()
         => await Shell.Current.GoToAsync($"{nameof(VisualizationPage)}?deckId={GetDeckId().Value}");
 
