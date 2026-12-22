@@ -96,6 +96,14 @@
 
                     <Label
                         FontSize="9"
+                        IsVisible="{Binding HasReview}"
+                        LineBreakMode="TailTruncation"
+                        MaxLines="3"
+                        Text="{Binding Review}"
+                        TextColor="#8B8698" />
+
+                    <Label
+                        FontSize="9"
                         Text="{Binding CreatedAt, StringFormat='Добавлено {0:dd.MM.yyyy}'}"
                         TextColor="#B2ACBA" />
 
