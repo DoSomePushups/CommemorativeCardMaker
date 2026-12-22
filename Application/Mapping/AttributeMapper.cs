@@ -17,10 +17,14 @@ internal static class AttributeMapper
         .ToDictionary(kind => kind, CreateMapping);
 
     public static CardAttribute ConvertToDomain(AttributeDto dto)
-        => Mappings[GetEnumKind(dto.Kind)].Read(dto);
+        => MappingGuard.Run(
+            $"attribute dto of {dto.Kind} with value {dto.Value}",
+            () => Mappings[GetEnumKind(dto.Kind)].Read(dto));
 
     public static AttributeDto ConvertToDto(CardAttribute attribute)
-        => new(attribute.Kind.ToString(), Mappings[attribute.Kind].Write(attribute));
+        => MappingGuard.Run(
+            $"attribute of kind {attribute.Kind}",
+            () => new AttributeDto(attribute.Kind.ToString(), Mappings[attribute.Kind].Write(attribute)));
 
     private static AttributeMapping CreateMapping(AttributeKind kind) => kind switch
     {
