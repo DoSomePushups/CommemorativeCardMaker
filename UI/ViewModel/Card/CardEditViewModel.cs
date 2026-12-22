@@ -122,7 +122,7 @@ public partial class CardEditViewModel(
     [RelayCommand]
     private void ApplyAuthorSuggestion(string name) => Author = name;
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task PickCategoryAsync()
     {
         var category = await _dialogs.PromptCategoryAsync();
@@ -131,7 +131,7 @@ public partial class CardEditViewModel(
             Category = category.Value;
     }
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task PickTemplateAsync()
     {
         var template = await _dialogs.PromptTemplateAsync(Templates);
@@ -140,11 +140,13 @@ public partial class CardEditViewModel(
             SelectedTemplate = template;
     }
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task PickPhotoAsync() => PhotoPath = await PickImageAsync(PhotoPath);
 
-    [RelayCommand]
-    private async Task DeleteAsync()
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
+    private Task DeleteAsync() => ErrorHandling.RunAsync(DeleteAsyncBody);
+
+    private async Task DeleteAsyncBody()
     {
         var card = _card ?? throw new InvalidOperationException("Card wasn't loaded");
         if (!await _dialogs.ConfirmDeleteCardAsync(card.Name))
@@ -154,8 +156,10 @@ public partial class CardEditViewModel(
         await Shell.Current.GoToAsync("..");
     }
 
-    [RelayCommand(CanExecute = nameof(CanSave))]
-    private async Task SaveAsync()
+    [RelayCommand(CanExecute = nameof(CanSave), FlowExceptionsToTaskScheduler = true)]
+    private Task SaveAsync() => ErrorHandling.RunAsync(SaveAsyncBody);
+
+    private async Task SaveAsyncBody()
     {
         var card = _card ?? throw new InvalidOperationException("Card wasn't loaded");
 

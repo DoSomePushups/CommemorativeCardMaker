@@ -27,11 +27,11 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
             .Select(CreateItem)]);
     }
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task OpenDeckAsync(DeckId deckId)
         => await Shell.Current.GoToAsync($"{nameof(DeckPage)}?deckId={deckId.Value}");
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task CreateDeckAsync()
     {
         var name = await dialogs.PromptDeckNameAsync();
@@ -48,7 +48,7 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
         await LoadAsync();
     }
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task CreateCardAsync()
     {
         var name = await dialogs.PromptCardNameAsync();

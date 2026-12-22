@@ -64,7 +64,7 @@ public partial class VisualizationViewModel(
         IsEmpty = Groups.All(group => group.Cards.Count == 0);
     }
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task PickVisualizationAsync()
     {
         var index = await dialogs.PromptOptionAsync(
@@ -78,7 +78,7 @@ public partial class VisualizationViewModel(
         await LoadAsync();
     }
 
-    [RelayCommand]
+    [RelayCommand(FlowExceptionsToTaskScheduler = true)]
     private async Task PickCategoryAsync()
     {
         var index = await dialogs.PromptOptionAsync("Категория", Filters.Categories.Options);
