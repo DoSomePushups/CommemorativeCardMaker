@@ -17,7 +17,7 @@ public sealed class DialogService : IDialogService
         => PromptValuesAsync("Категория", Enum.GetValues<WorkCategory>(), WorkCategoryNames.GetName);
 
     public Task<DeckStyle?> PromptDeckStyleAsync()
-        => PromptValuesAsync("Стиль колоды", DeckStyles.Selectable, style => DeckStyles.Get(style).Title);
+        => PromptValuesAsync("Стиль колоды", DeckStyleAppearances.Selectable, style => DeckStyleAppearances.Get(style).Title);
 
     public async Task<CardTemplate?> PromptTemplateAsync(IReadOnlyList<CardTemplate> templates)
     {

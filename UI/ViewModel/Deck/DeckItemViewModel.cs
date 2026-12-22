@@ -24,7 +24,7 @@ public sealed record class DeckItemViewModel
         Name = name;
         Caption = DeckCaption.Build(cardCount, isMain);
         IsEmpty = cardCount == 0;
-        var appearance = DeckStyles.Get(style);
+        var appearance = DeckStyleAppearances.Get(style);
 
         var colorIcon = IsEmpty
             ? (Color: Color.FromArgb("#000000"), Icon: "plus.png")

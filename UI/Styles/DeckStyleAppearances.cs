@@ -2,7 +2,7 @@
 
 namespace UI;
 
-internal static class DeckStyles
+internal static class DeckStyleAppearances
 {
     public static IReadOnlyList<DeckStyle> Selectable { get; } =
         [.. Enum.GetValues<DeckStyle>().Where(style => Get(style).IsSelectable)];
