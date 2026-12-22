@@ -30,9 +30,9 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     [ObservableProperty]
     public partial int MinRating { get; set; }
 
-    public static IReadOnlyList<string> KindOptions => Filters.Kinds.Options;
+    public IReadOnlyList<string> KindOptions => Filters.Kinds.Options;
 
-    public static IReadOnlyList<string> CategoryOptions => Filters.Categories.Options;
+    public IReadOnlyList<string> CategoryOptions => Filters.Categories.Options;
 
     private readonly SearchDelayer _searchDelayer = new();
 
