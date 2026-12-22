@@ -30,11 +30,14 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
     [ObservableProperty]
     public partial int MinRating { get; set; }
 
-    public static IReadOnlyList<string> KindOptions => Filters.Kinds.Options;
+    public IReadOnlyList<string> KindOptions => Filters.Kinds.Options;
 
-    public static IReadOnlyList<string> CategoryOptions => Filters.Categories.Options;
+    public IReadOnlyList<string> CategoryOptions => Filters.Categories.Options;
 
-    partial void OnSearchTextChanged(string value) => _ = LoadAsync();
+    private readonly SearchDelayer _searchDelayer = new();
+
+    partial void OnSearchTextChanged(string value) 
+        => _ = _searchDelayer.RunAsync(LoadAsync);
 
     public ObservableCollection<CardViewModel> Cards { get; } = [];
 
@@ -76,13 +79,13 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
             return;
 
         var kind = await dialogs.PromptCardKindAsync();
+
         if (kind is null)
             return;
 
         var card = await cards.CreateAsync(name, kind.Value, GetDeckId());
 
-        Cards.Add(CardViewModelFactory.Create(card));
-        Caption = DeckCaption.Build(Cards.Count, _isMain);
+        await OpenCardAsync(card.Id);
     }
 
     [RelayCommand]

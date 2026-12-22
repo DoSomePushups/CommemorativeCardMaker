@@ -6,11 +6,13 @@ public sealed class TierListStrategy : ICardGroupingStrategy
 {
     private static readonly (string Title, int Min)[] Tiers =
     [
-        ("S", 9),
-        ("A", 7),
-        ("B", 5),
-        ("C", 3),
-        ("D", 0)
+        ("S", 10),
+        ("A", 8),
+        ("B", 6),
+        ("C", 4),
+        ("D", 2),
+        ("E", 1),
+        ("F", 0)
     ];
 
     public VisualizationKind Kind => VisualizationKind.TierList;

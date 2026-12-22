@@ -28,6 +28,10 @@ public sealed class JsonLibraryStorage(string filePath)
             return await JsonSerializer.DeserializeAsync<LibraryDto>(stream, Options, ct)
                    ?? LibraryDto.Empty;
         }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            throw new LibraryStorageException(filePath, exception);
+        }
         finally
         {
             _lock.Release();
@@ -50,6 +54,10 @@ public sealed class JsonLibraryStorage(string filePath)
             }
 
             File.Move(tempPath, filePath, overwrite: true);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            throw new LibraryStorageException(filePath, exception);
         }
         finally
         {

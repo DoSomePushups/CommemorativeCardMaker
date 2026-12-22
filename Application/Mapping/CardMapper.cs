@@ -11,14 +11,20 @@ internal static class CardMapper
 
     public static ICard Create(string name, CardKind kind) => Mappings[kind].Create(name);
 
-    public static CardDto ConvertToDto(ICard card) => new(
-        card.Id.Value,
-        card.Kind.ToString(),
-        card.Name,
-        [.. card.Attributes.Values.Select(AttributeMapper.ConvertToDto)],
-        card.CreatedAt);
+    public static CardDto ConvertToDto(ICard card)
+        => MappingGuard.Run(
+            $"card {card.Id} of kind {card.Kind}",
+            () => new CardDto(
+                card.Id.Value,
+                card.Kind.ToString(),
+                card.Name,
+                [.. card.Attributes.Values.Select(AttributeMapper.ConvertToDto)],
+                card.CreatedAt));
 
-    public static ICard ConvertToDomain(CardDto dto) => Mappings[GetKind(dto.Kind)].Read(dto);
+    public static ICard ConvertToDomain(CardDto dto)
+        => MappingGuard.Run(
+            $"card dto {dto.Id} of kind '{dto.Kind}'",
+            () => Mappings[GetKind(dto.Kind)].Read(dto));
 
     private static CardMapping CreateMapping(CardKind kind) => kind switch
     {

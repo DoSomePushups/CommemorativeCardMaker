@@ -8,10 +8,11 @@
     x:DataType="local:DecksViewModel"
     BackgroundColor="#F7F5FC">
 
-    <VerticalStackLayout>
+    <Grid RowDefinitions="Auto, *">
 
         <!--  Верхняя часть: название, поиск и кнопка  -->
         <Grid
+            Grid.Row="0"
             Padding="24,16"
             RowDefinitions="Auto,*"
             RowSpacing="6">
@@ -146,17 +147,18 @@
 
         <!--  Белая область с колодами  -->
         <Border
+            Grid.Row="1"
             Margin="24,0"
             Padding="20"
             BackgroundColor="White"
-            MinimumHeightRequest="450"
             StrokeShape="RoundRectangle 24"
-            StrokeThickness="0">
+            StrokeThickness="0"
+            VerticalOptions="Fill">
 
-            <VerticalStackLayout Spacing="16">
+            <Grid RowDefinitions="Auto, *" RowSpacing="16">
 
                 <!--  Заголовок и кнопка новой колоды  -->
-                <Grid ColumnDefinitions="*,Auto">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
 
                     <Label
                         Grid.Column="0"
@@ -180,7 +182,7 @@
                 </Grid>
 
                 <!--  Список колод  -->
-                <ScrollView Margin="20,0">
+                <ScrollView Grid.Row="1" Margin="20,0">
 
                     <FlexLayout
                         Margin="24,16"
@@ -287,7 +289,7 @@
                         </BindableLayout.ItemTemplate>
                     </FlexLayout>
                 </ScrollView>
-            </VerticalStackLayout>
+            </Grid>
         </Border>
-    </VerticalStackLayout>
+    </Grid>
 </ContentPage>

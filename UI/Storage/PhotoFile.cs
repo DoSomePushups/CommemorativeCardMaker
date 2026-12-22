@@ -1,4 +1,6 @@
-﻿namespace UI;
+﻿using System.Diagnostics;
+
+namespace UI;
 
 public static class PhotoFile
 {
@@ -38,4 +40,32 @@ public static class PhotoFile
 
     public static bool Exists(string? fileName)
         => fileName is not null && File.Exists(GetPath(fileName));
+
+    public static void DeleteUnused(IEnumerable<string> usedFileNames)
+    {
+        var directory = GetDirectory();
+
+        if (!Directory.Exists(directory))
+            return;
+
+        var used = usedFileNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var path in Directory.EnumerateFiles(directory))
+        {
+            if (!used.Contains(Path.GetFileName(path)))
+                TryDelete(path);
+        }
+    }
+
+    private static void TryDelete(string path)
+    {
+        try
+        {
+            File.Delete(path);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            Debug.WriteLine($"Photo '{path}' is locked and was not deleted.");
+        }
+    }
 }
