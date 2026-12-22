@@ -27,10 +27,13 @@ public static class MauiProgram
 #endif
         var app = builder.Build();
         var initializer = app.Services.GetRequiredService<LibraryInitializer>();
-        Task.Run(() => PhotoFile.EnsureSeededAsync("example.jpg"))
-            .GetAwaiter()
-            .GetResult();
-        Task.Run(() => initializer.EnsureInitializedAsync())
+        var cardService = app.Services.GetRequiredService<CardService>();
+        Task.Run(async () =>
+        {
+            await PhotoFile.EnsureSeededAsync("example.jpg");
+            await initializer.EnsureInitializedAsync();
+            PhotoFile.DeleteUnused(await cardService.GetKnownValuesAsync(AttributeKind.Photo));
+        })
             .GetAwaiter()
             .GetResult();
         return app;
