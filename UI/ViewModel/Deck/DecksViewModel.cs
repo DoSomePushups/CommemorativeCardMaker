@@ -63,8 +63,9 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
         if (kind is null)
             return;
 
-        await cards.CreateAsync(name, kind.Value);
-        await LoadAsync();
+        var card = await cards.CreateAsync(name, kind.Value);
+
+        await Shell.Current.GoToAsync($"{nameof(CardEditPage)}?cardId={card.Id.Value}");
     }
 
     private static DeckItemViewModel CreateItem(Deck deck)
