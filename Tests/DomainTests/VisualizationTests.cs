@@ -20,8 +20,8 @@ public class VisualizationTests
         var groups = await CreateService(store)
             .GroupAsync(deck.Id, VisualizationKind.TierList, CardFilter.Empty);
 
-        Assert.Equal(["S", "A", "B", "C", "D"], groups.Select(group => group.Title));
-        Assert.Equal([1, 1, 0, 0, 1], groups.Select(group => group.Cards.Count));
+        Assert.Equal(["S", "A", "B", "C", "D", "E", "F"], groups.Select(group => group.Title));
+        Assert.Equal([1, 1, 0, 0, 0, 1, 0], groups.Select(group => group.Cards.Count));
     }
 
     [Fact]
@@ -62,8 +62,10 @@ public class VisualizationTests
             VisualizationKind.TierList,
             new CardFilter(Category: WorkCategory.Book));
 
-        Assert.Equal("Book", groups[0].Cards[0].Name);
-        Assert.Single(groups[0].Cards);
+        var tierA = groups.First(group => group.Title == "A");
+
+        Assert.Equal("Book", tierA.Cards[0].Name);
+        Assert.Single(tierA.Cards);
     }
 
     private static LibraryStore CreateStore()
