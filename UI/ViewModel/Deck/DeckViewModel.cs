@@ -34,7 +34,10 @@ public partial class DeckViewModel(DeckService decks, CardService cards, IDialog
 
     public static IReadOnlyList<string> CategoryOptions => Filters.Categories.Options;
 
-    partial void OnSearchTextChanged(string value) => _ = LoadAsync();
+    private readonly SearchDelayer _searchDelayer = new();
+
+    partial void OnSearchTextChanged(string value) 
+        => _ = ErrorHandling.RunAsync(() => _searchDelayer.RunAsync(LoadAsync));
 
     public ObservableCollection<CardViewModel> Cards { get; } = [];
 

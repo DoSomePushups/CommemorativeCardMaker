@@ -14,7 +14,10 @@ public partial class DecksViewModel(DeckService decks, CardService cards, IDialo
     [ObservableProperty]
     public partial string SearchText { get; set; } = string.Empty;
 
-    partial void OnSearchTextChanged(string value) => _ = LoadAsync();
+    private readonly SearchDelayer _searchDelayer = new();
+
+    partial void OnSearchTextChanged(string value)
+        => _ = ErrorHandling.RunAsync(() => _searchDelayer.RunAsync(LoadAsync));
 
     public async Task LoadAsync()
     {
